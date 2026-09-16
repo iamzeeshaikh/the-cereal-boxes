@@ -52,6 +52,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-X80NV45WT7"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X80NV45WT7');`}
+        </Script>
         {/* ZeeOps live chat — replaced Zendesk/Zopim. Conversations land in the
             dashboard at chat.zeeops.dev under the `thecerealboxes` site. */}
         <Script
