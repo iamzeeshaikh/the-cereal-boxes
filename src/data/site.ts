@@ -31,15 +31,15 @@ export const siteConfig = {
 
 export const navigation = [
   { label: "Home", href: "/" },
-  { label: "Cereal Boxes", href: "/cereal-boxes/" },
-  { label: "Custom Printed", href: "/custom-printed-cereal-boxes/" },
-  { label: "Blank Plain", href: "/blank-cereal-boxes/" },
-  { label: "Mini Small", href: "/mini-cereal-boxes/" },
-  { label: "Specialty Theme", href: "/limited-edition-cereal-boxes/" },
-  { label: "Mylar Bags", href: "/cereal-mylar-bags/" },
-  { label: "Locations", href: "/locations/" },
-  { label: "Blog", href: "/blog/" },
-  { label: "Contact", href: "/contact-us/" },
+  { label: "Cereal Boxes", href: "/cereal-boxes" },
+  { label: "Custom Printed", href: "/custom-printed-cereal-boxes" },
+  { label: "Blank Plain", href: "/blank-cereal-boxes" },
+  { label: "Mini Small", href: "/mini-cereal-boxes" },
+  { label: "Specialty Theme", href: "/limited-edition-cereal-boxes" },
+  { label: "Mylar Bags", href: "/cereal-mylar-bags" },
+  { label: "Locations", href: "/locations" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export const productMenuGroups = [
@@ -48,22 +48,22 @@ export const productMenuGroups = [
     items: [
       {
         label: "Cereal Boxes",
-        href: "/cereal-boxes/",
+        href: "/cereal-boxes",
         description: "Cornerstone category for custom cereal packaging.",
       },
       {
         label: "Custom Printed",
-        href: "/custom-printed-cereal-boxes/",
+        href: "/custom-printed-cereal-boxes",
         description: "Retail-ready printed cereal box packaging.",
       },
       {
         label: "Custom Breakfast",
-        href: "/custom-breakfast-cereal-boxes/",
+        href: "/custom-breakfast-cereal-boxes",
         description: "Food-grade packaging for breakfast cereal brands.",
       },
       {
         label: "Wholesale",
-        href: "/wholesale-cereal-boxes/",
+        href: "/wholesale-cereal-boxes",
         description: "Bulk ordering support for large production runs.",
       },
     ],
@@ -73,22 +73,22 @@ export const productMenuGroups = [
     items: [
       {
         label: "Mini Cereal Boxes",
-        href: "/mini-cereal-boxes/",
+        href: "/mini-cereal-boxes",
         description: "Sampling, hotels, school packs, and promo formats.",
       },
       {
         label: "Small Cereal Boxes",
-        href: "/small-cereal-boxes/",
+        href: "/small-cereal-boxes",
         description: "Compact retail cartons with strong shelf appeal.",
       },
       {
         label: "12 oz Cereal Box",
-        href: "/12-oz-cereal-box/",
+        href: "/12-oz-cereal-box",
         description: "A strong size page for common retail pack formats.",
       },
       {
         label: "Gable Cereal Box",
-        href: "/gable-cereal-box/",
+        href: "/gable-cereal-box",
         description: "Handled cereal packaging for events and gift sets.",
       },
     ],
@@ -98,22 +98,22 @@ export const productMenuGroups = [
     items: [
       {
         label: "Blank Cereal Boxes",
-        href: "/blank-cereal-boxes/",
+        href: "/blank-cereal-boxes",
         description: "Plain cartons ready for labels, sleeves, or hand finishing.",
       },
       {
         label: "Cardboard Cereal Box",
-        href: "/cardboard-cereal-box/",
+        href: "/cardboard-cereal-box",
         description: "Paperboard and SBS solutions for dry food packaging.",
       },
       {
         label: "Custom Colorful",
-        href: "/custom-colorful-cereal-boxes/",
+        href: "/custom-colorful-cereal-boxes",
         description: "High-impact packaging with vibrant custom print.",
       },
       {
         label: "Cereal Mylar Bags",
-        href: "/cereal-mylar-bags/",
+        href: "/cereal-mylar-bags",
         description: "Barrier bag packaging for freshness and flexibility.",
       },
     ],
@@ -122,19 +122,19 @@ export const productMenuGroups = [
 
 export const footerQuickLinks = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about-us/" },
-  { label: "Contact Us", href: "/contact-us/" },
-  { label: "Request a Quote", href: "/request-a-quote/" },
-  { label: "FAQ", href: "/faq/" },
-  { label: "Blog", href: "/blog/" },
-  { label: "HTML Sitemap", href: "/html-sitemap/" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Contact Us", href: "/contact-us" },
+  { label: "Request a Quote", href: "/request-a-quote" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
+  { label: "HTML Sitemap", href: "/html-sitemap" },
 ];
 
 export const footerLegalLinks = [
-  { label: "Privacy Policy", href: "/privacy-policy/" },
-  { label: "Terms & Conditions", href: "/terms-conditions/" },
-  { label: "Shipping Policy", href: "/shipping-policy/" },
-  { label: "Refund / Returns Policy", href: "/refund-returns-policy/" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-conditions" },
+  { label: "Shipping Policy", href: "/shipping-policy" },
+  { label: "Refund / Returns Policy", href: "/refund-returns-policy" },
 ];
 
 export const homeTrustBadges = [

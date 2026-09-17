@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Refund / Returns Policy | The Cereal Boxes",
   description: "Review refund and returns information for packaging orders from The Cereal Boxes.",
-  path: "/refund-returns-policy/",
+  path: "/refund-returns-policy",
 });
 
 export default function RefundReturnsPolicyPage() {
@@ -12,7 +12,7 @@ export default function RefundReturnsPolicyPage() {
     <LegalPageLayout
       title="Refund / Returns Policy"
       eyebrow="Legal"
-      path="/refund-returns-policy/"
+      path="/refund-returns-policy"
       description="Because cereal packaging is usually produced to custom specifications, refund and return requests are reviewed according to project approvals and confirmed order details."
       sections={[
         {

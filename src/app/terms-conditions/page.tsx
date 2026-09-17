@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Terms & Conditions | The Cereal Boxes",
   description: "Review the terms and conditions for The Cereal Boxes website and packaging inquiries.",
-  path: "/terms-conditions/",
+  path: "/terms-conditions",
 });
 
 export default function TermsConditionsPage() {
@@ -12,7 +12,7 @@ export default function TermsConditionsPage() {
     <LegalPageLayout
       title="Terms & Conditions"
       eyebrow="Legal"
-      path="/terms-conditions/"
+      path="/terms-conditions"
       description="These terms explain how website content, packaging inquiries, and project approvals are handled by The Cereal Boxes."
       sections={[
         {

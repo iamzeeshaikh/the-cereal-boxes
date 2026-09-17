@@ -81,7 +81,7 @@ export default function RootLayout({
               Call Now
             </a>
             <Link
-              href="/request-a-quote/"
+              href="/request-a-quote"
               className="flex-1 rounded-full bg-[var(--color-accent)] px-4 py-3 text-center text-sm font-semibold text-white shadow-[0_18px_30px_rgba(232,96,58,0.28)]"
             >
               Get Custom Quote

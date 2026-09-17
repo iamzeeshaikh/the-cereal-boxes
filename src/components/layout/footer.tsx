@@ -26,10 +26,10 @@ const productLinks = contentPages
 
 export function Footer() {
   const popularSolutions = [
-    { label: "Custom Cereal Boxes", href: "/cereal-boxes/" },
-    { label: "Custom Printed Cereal Boxes", href: "/custom-printed-cereal-boxes/" },
-    { label: "Blank Cereal Boxes", href: "/blank-cereal-boxes/" },
-    { label: "Mini Cereal Boxes", href: "/mini-cereal-boxes/" },
+    { label: "Custom Cereal Boxes", href: "/cereal-boxes" },
+    { label: "Custom Printed Cereal Boxes", href: "/custom-printed-cereal-boxes" },
+    { label: "Blank Cereal Boxes", href: "/blank-cereal-boxes" },
+    { label: "Mini Cereal Boxes", href: "/mini-cereal-boxes" },
   ];
 
   return (
@@ -74,11 +74,11 @@ export function Footer() {
             </div>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-            <Button href="/request-a-quote/" variant="secondary">
+            <Button href="/request-a-quote" variant="secondary">
               Request a Quote
             </Button>
             <Button
-              href="/contact-us/"
+              href="/contact-us"
               variant="ghost"
               className="border-white/28 bg-white/8 text-white hover:border-white/40 hover:bg-white/14"
             >

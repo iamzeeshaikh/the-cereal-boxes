@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Shipping Policy | The Cereal Boxes",
   description: "Read the shipping policy for custom cereal box orders from The Cereal Boxes.",
-  path: "/shipping-policy/",
+  path: "/shipping-policy",
 });
 
 export default function ShippingPolicyPage() {
@@ -12,7 +12,7 @@ export default function ShippingPolicyPage() {
     <LegalPageLayout
       title="Shipping Policy"
       eyebrow="Legal"
-      path="/shipping-policy/"
+      path="/shipping-policy"
       description="This page explains how delivery timing and shipping expectations are handled for custom cereal packaging projects."
       sections={[
         {

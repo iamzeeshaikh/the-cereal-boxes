@@ -9,13 +9,13 @@ export const metadata = createMetadata({
   title: "Contact Us | The Cereal Boxes",
   description:
     "Contact The Cereal Boxes for custom cereal boxes, printed cereal packaging, cereal mylar bags, and wholesale packaging support in the USA.",
-  path: "/contact-us/",
+  path: "/contact-us",
 });
 
 export default function ContactUsPage() {
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Contact Us", path: "/contact-us/" },
+    { name: "Contact Us", path: "/contact-us" },
   ]);
 
   return (

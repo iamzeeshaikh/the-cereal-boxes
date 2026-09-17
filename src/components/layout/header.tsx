@@ -57,7 +57,7 @@ export function Header() {
               <PhoneCall className="size-4" />
               {siteConfig.phone}
             </Link>
-            <Button href="/request-a-quote/" variant="secondary">
+            <Button href="/request-a-quote" variant="secondary">
               Request a Quote
             </Button>
           </div>
@@ -101,7 +101,7 @@ export function Header() {
                 ))}
             </div>
 
-            <Button href="/request-a-quote/" variant="secondary" className="justify-center">
+            <Button href="/request-a-quote" variant="secondary" className="justify-center">
               Get Custom Quote
             </Button>
           </Container>

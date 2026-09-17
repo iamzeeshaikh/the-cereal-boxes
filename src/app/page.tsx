@@ -39,37 +39,37 @@ export default function HomePage() {
   const heroFeaturedCards = [
     {
       title: "Custom Cereal Boxes",
-      href: "/cereal-boxes/",
+      href: "/cereal-boxes",
       image: "/images/cereal/cereal-boxes.jpg",
       alt: "Custom cereal boxes packaging category.",
     },
     {
       title: "Custom Printed Cereal Boxes",
-      href: "/custom-printed-cereal-boxes/",
+      href: "/custom-printed-cereal-boxes",
       image: "/images/cereal/custom-printed-cereal-boxes.jpg",
       alt: "Custom printed cereal boxes packaging category.",
     },
     {
       title: "Blank Cereal Boxes",
-      href: "/blank-cereal-boxes/",
+      href: "/blank-cereal-boxes",
       image: "/images/cereal/blank-cereal-boxes.jpg",
       alt: "Blank cereal boxes packaging category.",
     },
     {
       title: "Mini Cereal Boxes",
-      href: "/mini-cereal-boxes/",
+      href: "/mini-cereal-boxes",
       image: "/images/cereal/mini-cereal-boxes.jpg",
       alt: "Mini cereal boxes packaging category.",
     },
     {
       title: "Cereal Mylar Bags",
-      href: "/cereal-mylar-bags/",
+      href: "/cereal-mylar-bags",
       image: "/images/cereal/cereal-mylar-bags.jpg",
       alt: "Cereal mylar bags packaging category.",
     },
     {
       title: "Wholesale Cereal Packaging",
-      href: "/wholesale-cereal-boxes/",
+      href: "/wholesale-cereal-boxes",
       image: "/images/cereal/wholesale-cereal-boxes.jpg",
       alt: "Wholesale cereal packaging category.",
     },
@@ -110,7 +110,7 @@ export default function HomePage() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button
-                  href="/request-a-quote/"
+                  href="/request-a-quote"
                   variant="secondary"
                   icon={<ArrowRight className="size-4" />}
                   className="px-6 py-3.5"
@@ -118,7 +118,7 @@ export default function HomePage() {
                   Request a Quote
                 </Button>
                 <Button
-                  href="/contact-us/"
+                  href="/contact-us"
                   variant="ghost"
                   className="border-white/18 bg-transparent text-white hover:border-white/30 hover:bg-white/8 hover:text-white"
                 >
@@ -195,7 +195,7 @@ export default function HomePage() {
                   Explore our core cereal packaging lines.
                 </h2>
               </div>
-              <Link href="/cereal-boxes/" className="micro-link">
+              <Link href="/cereal-boxes" className="micro-link">
                 View all cereal packaging
               </Link>
             </div>
@@ -284,7 +284,7 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <Link href="/customization-printing-options/" className="micro-link mt-6">
+            <Link href="/customization-printing-options" className="micro-link mt-6">
               Explore customization and printing options
             </Link>
           </div>
@@ -301,7 +301,7 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <Link href="/materials-finishes/" className="micro-link mt-6">
+            <Link href="/materials-finishes" className="micro-link mt-6">
               Review materials and finishes
             </Link>
           </div>
@@ -370,7 +370,7 @@ export default function HomePage() {
             <h2 className="mt-4 text-4xl text-[var(--color-ink)]">Supportive content built around real packaging decisions.</h2>
             <div className="mt-6 grid gap-4">
               {blogPosts.slice(0, 4).map((post) => (
-                <Link key={post.slug} href={`/blog/${post.slug}/`} className="rounded-[22px] bg-[var(--color-shell)] p-5 transition hover:-translate-y-0.5">
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="rounded-[22px] bg-[var(--color-shell)] p-5 transition hover:-translate-y-0.5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted)]">
                     {post.category}
                   </p>
@@ -379,7 +379,7 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
-            <Link href="/blog/" className="micro-link mt-6">
+            <Link href="/blog" className="micro-link mt-6">
               Explore all resources
             </Link>
           </div>

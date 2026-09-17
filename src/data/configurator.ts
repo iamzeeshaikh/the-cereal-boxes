@@ -56,5 +56,5 @@ export const cerealConfiguratorConfig: ConfiguratorConfig = {
     "Fast US-wide shipping",
   ],
   phone: siteConfig.phone,
-  contactHref: "/contact-us/",
+  contactHref: "/contact-us",
 };

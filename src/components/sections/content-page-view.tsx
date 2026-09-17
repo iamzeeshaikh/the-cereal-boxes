@@ -13,9 +13,12 @@ import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { ProductGallery } from "@/components/ui/product-gallery";
 import type { ContentPage } from "@/data/catalog";
 import { buildExpandedFaqs } from "@/data/catalog";
+import { PRODUCT_UNIT_PRICE_DISPLAY } from "@/lib/seo";
 
 const trustPoints = ["Low MOQ", "Free Design Support", "Fast Turnaround"];
-const startingPrice = "$1.00";
+// Same constant the Product Offer price is built from, so the price shown on
+// the page and the price in the structured data can never drift apart.
+const startingPrice = PRODUCT_UNIT_PRICE_DISPLAY;
 
 // Render section body text, turning inline [anchor](/slug/) markers into
 // contextual internal links so links sit naturally inside the prose.
@@ -65,7 +68,7 @@ export function ContentPageView({
                 { label: "Home", href: "/" },
                 {
                   label: page.kind === "guide" ? "Resources" : "Cereal Boxes",
-                  href: page.kind === "guide" ? "/blog/" : "/cereal-boxes/",
+                  href: page.kind === "guide" ? "/blog" : "/cereal-boxes",
                 },
                 { label: page.title },
               ]}
@@ -94,15 +97,15 @@ export function ContentPageView({
                       {startingPrice}
                     </span>
                     <span className="text-sm leading-7 text-[var(--color-muted)]">
-                      per unit for custom cereal packaging quote requests
+                      per box for custom cereal packaging quote requests
                     </span>
                   </div>
                 ) : null}
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <Button href="/request-a-quote/" variant="secondary">
+                  <Button href="/request-a-quote" variant="secondary">
                     Request a Quote
                   </Button>
-                  <Button href="/contact-us/" variant="ghost">
+                  <Button href="/contact-us" variant="ghost">
                     Talk to Packaging Expert
                   </Button>
                 </div>
@@ -153,10 +156,10 @@ export function ContentPageView({
               ]}
             />
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/request-a-quote/" variant="secondary">
+              <Button href="/request-a-quote" variant="secondary">
                 Request a Quote
               </Button>
-              <Button href="/contact-us/" variant="ghost">
+              <Button href="/contact-us" variant="ghost">
                 Talk to Packaging Expert
               </Button>
             </div>
@@ -273,7 +276,7 @@ export function ContentPageView({
                     Questions buyers ask before ordering.
                   </h2>
                 </div>
-                <Link href="/faq/" className="micro-link">
+                <Link href="/faq" className="micro-link">
                   Visit the full FAQ page
                 </Link>
               </div>
@@ -293,7 +296,7 @@ export function ContentPageView({
                       Keep exploring cereal packaging options.
                     </h2>
                   </div>
-                  <Link href="/cereal-boxes/" className="micro-link">
+                  <Link href="/cereal-boxes" className="micro-link">
                     See all cereal box pages
                   </Link>
                 </div>
@@ -335,11 +338,11 @@ export function ContentPageView({
                 sizes, and wholesale production with our packaging team.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button href="/request-a-quote/" variant="secondary">
+                <Button href="/request-a-quote" variant="secondary">
                   Request a Quote
                 </Button>
                 <Button
-                  href="/contact-us/"
+                  href="/contact-us"
                   variant="ghost"
                   className="border-white/18 bg-white/6 text-white hover:bg-white/12 hover:text-white"
                 >

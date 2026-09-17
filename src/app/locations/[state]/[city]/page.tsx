@@ -34,7 +34,7 @@ export async function generateMetadata({
   return createMetadata({
     title: found.city.metaTitle,
     description: found.city.metaDescription,
-    path: `/locations/${state}/${city}/`,
+    path: `/locations/${state}/${city}`,
   });
 }
 
@@ -47,7 +47,7 @@ export default async function CityLocationPage({
   const found = getLocationCity(stateSlug, citySlug);
   if (!found) notFound();
   const { state, city } = found;
-  const basePath = `/locations/${state.slug}/${city.slug}/`;
+  const basePath = `/locations/${state.slug}/${city.slug}`;
   const siblings = state.cities.filter((c) => c.slug !== city.slug);
 
   // Varied internal links — unique target, anchor, and sentence per page.
@@ -103,8 +103,8 @@ export default async function CityLocationPage({
   const schema = [
     buildBreadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "Locations", path: "/locations/" },
-      { name: state.name, path: `/locations/${state.slug}/` },
+      { name: "Locations", path: "/locations" },
+      { name: state.name, path: `/locations/${state.slug}` },
       { name: city.name, path: basePath },
     ]),
     buildServiceSchema({
@@ -129,8 +129,8 @@ export default async function CityLocationPage({
             <h1 className="mt-3 text-3xl font-bold leading-tight text-[var(--color-ink)] sm:text-4xl">{city.h1}</h1>
             <p className="mt-4 text-lg leading-relaxed text-[var(--color-muted)]">{city.intro}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/request-a-quote/" variant="primary">Get a Free Quote</Button>
-              <Button href={`/locations/${state.slug}/`} variant="secondary">All {state.name} Locations</Button>
+              <Button href="/request-a-quote" variant="primary">Get a Free Quote</Button>
+              <Button href={`/locations/${state.slug}`} variant="secondary">All {state.name} Locations</Button>
             </div>
           </div>
           <div className="rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-sm">
@@ -175,7 +175,7 @@ export default async function CityLocationPage({
           <div className="rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-sm">
             <h3 className="text-base font-bold text-[var(--color-ink)]">Get a {city.name} Quote</h3>
             <p className="mt-2 text-sm text-[var(--color-muted)]">Send your box size, quantity, and artwork or dieline for a fast, free quote.</p>
-            <Button href="/request-a-quote/" variant="primary" className="mt-4 w-full justify-center">Request a Quote</Button>
+            <Button href="/request-a-quote" variant="primary" className="mt-4 w-full justify-center">Request a Quote</Button>
           </div>
         </Container>
       </section>
@@ -264,14 +264,14 @@ export default async function CityLocationPage({
             <h2 className="mt-2 text-2xl font-bold text-[var(--color-ink)]">Other {state.name} Cities We Print For</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-3">
               {siblings.map((c) => (
-                <Link key={c.slug} href={`/locations/${state.slug}/${c.slug}/`} className="rounded-2xl border border-[var(--color-border)] bg-white p-5 transition-shadow hover:shadow-lg">
+                <Link key={c.slug} href={`/locations/${state.slug}/${c.slug}`} className="rounded-2xl border border-[var(--color-border)] bg-white p-5 transition-shadow hover:shadow-lg">
                   <h3 className="text-lg font-bold text-[var(--color-ink)]">{c.name}, {state.abbr}</h3>
                   <p className="mt-1 text-sm text-[var(--color-muted)]">{c.intro.slice(0, 95)}…</p>
                   <span className="mt-2 inline-block text-sm font-semibold text-[var(--color-accent)]">Cereal boxes in {c.name} →</span>
                 </Link>
               ))}
             </div>
-            <p className="mt-5"><Link href="/locations/" className="font-semibold text-[var(--color-accent)] underline">View all USA cereal box locations →</Link></p>
+            <p className="mt-5"><Link href="/locations" className="font-semibold text-[var(--color-accent)] underline">View all USA cereal box locations →</Link></p>
           </Container>
         </section>
       )}
@@ -301,8 +301,8 @@ export default async function CityLocationPage({
           <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to Box Your Cereal in {city.name}?</h2>
           <p className="mt-3 leading-relaxed text-white/75">Send your box size and artwork for a free, no-obligation quote. We'll proof it for approval and ship fast to {city.name}.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/request-a-quote/" variant="primary">Get a Free Quote</Button>
-            <Button href="/contact-us/" variant="secondary">Contact Us</Button>
+            <Button href="/request-a-quote" variant="primary">Get a Free Quote</Button>
+            <Button href="/contact-us" variant="secondary">Contact Us</Button>
           </div>
         </Container>
       </section>

@@ -9,13 +9,13 @@ export const metadata = createMetadata({
   title: "About The Cereal Boxes | Premium Custom Packaging Company",
   description:
     "A premium USA packaging company focused on custom cereal boxes, printed cereal packaging, mylar bags and wholesale cereal packaging support.",
-  path: "/about-us/",
+  path: "/about-us",
 });
 
 export default function AboutUsPage() {
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "About Us", path: "/about-us/" },
+    { name: "About Us", path: "/about-us" },
   ]);
 
   return (
@@ -97,10 +97,10 @@ export default function AboutUsPage() {
               </p>
               <p className="mt-4 text-sm leading-7 text-[var(--color-ink)]">{siteConfig.address}</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button href="/request-a-quote/" variant="secondary">
+                <Button href="/request-a-quote" variant="secondary">
                   Request a Quote
                 </Button>
-                <Button href="/contact-us/" variant="ghost">
+                <Button href="/contact-us" variant="ghost">
                   Contact Us
                 </Button>
               </div>

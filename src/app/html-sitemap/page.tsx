@@ -9,13 +9,13 @@ import { buildBreadcrumbSchema, createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "HTML Sitemap | The Cereal Boxes",
   description: "Browse the complete HTML sitemap for The Cereal Boxes website.",
-  path: "/html-sitemap/",
+  path: "/html-sitemap",
 });
 
 export default function HtmlSitemapPage() {
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "HTML Sitemap", path: "/html-sitemap/" },
+    { name: "HTML Sitemap", path: "/html-sitemap" },
   ]);
 
   return (
@@ -44,7 +44,7 @@ export default function HtmlSitemapPage() {
             />
             <SitemapColumn
               title="Blog"
-              links={blogPosts.map((post) => ({ label: post.title, href: `/blog/${post.slug}/` }))}
+              links={blogPosts.map((post) => ({ label: post.title, href: `/blog/${post.slug}` }))}
             />
             <SitemapColumn title="Legal" links={footerLegalLinks} />
           </div>

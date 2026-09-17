@@ -19,10 +19,10 @@ export default function NotFound() {
             <Link href="/" className="chip">
               Go Home
             </Link>
-            <Link href="/cereal-boxes/" className="chip">
+            <Link href="/cereal-boxes" className="chip">
               Browse Cereal Boxes
             </Link>
-            <Link href="/request-a-quote/" className="chip">
+            <Link href="/request-a-quote" className="chip">
               Request a Quote
             </Link>
           </div>

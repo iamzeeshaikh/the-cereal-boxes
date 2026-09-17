@@ -56,7 +56,7 @@ export default async function DynamicContentPage({
     { name: "Home", path: "/" },
     {
       name: page.kind === "guide" ? "Resources" : "Cereal Boxes",
-      path: page.kind === "guide" ? "/blog/" : "/cereal-boxes/",
+      path: page.kind === "guide" ? "/blog" : "/cereal-boxes",
     },
     { name: page.title, path: page.canonical ?? `/${page.slug}/` },
   ]);

@@ -10,7 +10,7 @@ export function generateMetadata() {
     title: "Custom Cereal Boxes by State & City | The Cereal Boxes",
     description:
       "The Cereal Boxes prints custom, retail-ready cereal packaging for food brands across the USA — browse locations by state and city, or request a free quote.",
-    path: "/locations/",
+    path: "/locations",
   });
 }
 
@@ -19,7 +19,7 @@ export default function LocationsHubPage() {
   const schema = [
     buildBreadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "Locations", path: "/locations/" },
+      { name: "Locations", path: "/locations" },
     ]),
     {
       "@context": "https://schema.org",
@@ -45,7 +45,7 @@ export default function LocationsHubPage() {
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight text-[var(--color-ink)] sm:text-4xl">Custom Cereal Boxes Printed Across the USA</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--color-muted)]">
             From LA breakfast startups and Brooklyn granola makers to Seattle's organic brands and Austin's natural-food scene, we print custom, retail-ready cereal boxes for food brands in every corner of the country. Browse {locationStates.length} states and {totalCities} cities, or{" "}
-            <Link href="/request-a-quote/" className="font-semibold text-[var(--color-accent)] underline">get a free quote</Link> to start.
+            <Link href="/request-a-quote" className="font-semibold text-[var(--color-accent)] underline">get a free quote</Link> to start.
           </p>
         </Container>
       </section>
@@ -56,7 +56,7 @@ export default function LocationsHubPage() {
           <h2 className="mt-2 text-2xl font-bold text-[var(--color-ink)]">Find a Cereal Box Printer in Your State</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {locationStates.map((s) => (
-              <Link key={s.slug} href={`/locations/${s.slug}/`} className="rounded-2xl border border-[var(--color-border)] bg-white p-6 transition-shadow hover:shadow-lg">
+              <Link key={s.slug} href={`/locations/${s.slug}`} className="rounded-2xl border border-[var(--color-border)] bg-white p-6 transition-shadow hover:shadow-lg">
                 <h3 className="text-lg font-bold text-[var(--color-ink)]">{s.name} ({s.abbr})</h3>
                 <p className="mt-1 text-sm text-[var(--color-muted)]">{s.stat}. Serving {s.cities.map((c) => c.name).join(", ")}.</p>
                 <span className="mt-2 inline-block text-sm font-semibold text-[var(--color-accent)]">Cereal boxes in {s.name} →</span>
@@ -71,8 +71,8 @@ export default function LocationsHubPage() {
           <h2 className="text-2xl font-bold text-white sm:text-3xl">Don&apos;t See Your City?</h2>
           <p className="mt-3 leading-relaxed text-white/75">We print custom, retail-ready cereal boxes for food brands across the whole country. Tell us where you&apos;re based and what you make, and we&apos;ll get you a free quote.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/request-a-quote/" variant="primary">Get a Free Quote</Button>
-            <Button href="/products/" variant="secondary">Browse Box Styles</Button>
+            <Button href="/request-a-quote" variant="primary">Get a Free Quote</Button>
+            <Button href="/cereal-boxes" variant="secondary">Browse Box Styles</Button>
           </div>
         </Container>
       </section>

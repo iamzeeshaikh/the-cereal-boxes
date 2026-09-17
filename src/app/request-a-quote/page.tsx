@@ -8,13 +8,13 @@ export const metadata = createMetadata({
   title: "Request A Quote | Custom Cereal Boxes",
   description:
     "Request a quote for custom cereal boxes, printed cereal packaging, blank cereal boxes, mini cereal boxes, cereal mylar bags, and wholesale cereal box projects.",
-  path: "/request-a-quote/",
+  path: "/request-a-quote",
 });
 
 export default function RequestQuotePage() {
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Request a Quote", path: "/request-a-quote/" },
+    { name: "Request a Quote", path: "/request-a-quote" },
   ]);
 
   return (

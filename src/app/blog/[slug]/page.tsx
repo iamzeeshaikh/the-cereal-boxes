@@ -45,7 +45,7 @@ export async function generateMetadata({
   return createMetadata({
     title: post.metaTitle,
     description: post.metaDescription,
-    path: `/blog/${post.slug}/`,
+    path: `/blog/${post.slug}`,
     image: post.image,
     imageAlt: post.imageAlt,
   });
@@ -67,8 +67,8 @@ export default async function BlogPostPage({
   const faqSchema = buildFaqSchema(post.faq);
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Blog", path: "/blog/" },
-    { name: post.title, path: `/blog/${post.slug}/` },
+    { name: "Blog", path: "/blog" },
+    { name: post.title, path: `/blog/${post.slug}` },
   ]);
 
   return (
@@ -78,7 +78,7 @@ export default async function BlogPostPage({
         <Container className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="grid gap-6">
             <div className="surface-card p-7 sm:p-9">
-              <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: post.title }]} />
+              <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title }]} />
               <div className="relative mt-6 aspect-[1.2/0.6] overflow-hidden rounded-[24px]">
                 <Image
                   src={post.image}
@@ -167,7 +167,7 @@ export default async function BlogPostPage({
               </p>
               <div className="mt-5">
                 <Link
-                  href="/request-a-quote/"
+                  href="/request-a-quote"
                   className="inline-flex rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_28px_rgba(232,96,58,0.25)]"
                 >
                   Request a Quote

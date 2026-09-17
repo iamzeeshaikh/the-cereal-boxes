@@ -26,7 +26,7 @@ export async function generateMetadata({
   const { state } = await params;
   const s = getLocationState(state);
   if (!s) return {};
-  return createMetadata({ title: s.metaTitle, description: s.metaDescription, path: `/locations/${state}/` });
+  return createMetadata({ title: s.metaTitle, description: s.metaDescription, path: `/locations/${state}` });
 }
 
 export default async function StateLocationPage({
@@ -37,7 +37,7 @@ export default async function StateLocationPage({
   const { state: stateSlug } = await params;
   const state = getLocationState(stateSlug);
   if (!state) notFound();
-  const basePath = `/locations/${state.slug}/`;
+  const basePath = `/locations/${state.slug}`;
 
   const styleGrid = cerealLinkTargets("style-" + state.slug, 4)
     .map((s) => getContentPageBySlug(s))
@@ -71,7 +71,7 @@ export default async function StateLocationPage({
   const schema = [
     buildBreadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "Locations", path: "/locations/" },
+      { name: "Locations", path: "/locations" },
       { name: state.name, path: basePath },
     ]),
     {
@@ -105,8 +105,8 @@ export default async function StateLocationPage({
             <h1 className="mt-3 text-3xl font-bold leading-tight text-[var(--color-ink)] sm:text-4xl">{state.h1}</h1>
             <p className="mt-4 text-lg leading-relaxed text-[var(--color-muted)]">{state.intro}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/request-a-quote/" variant="primary">Get a Free Quote</Button>
-              <Button href="/locations/" variant="secondary">All USA Locations</Button>
+              <Button href="/request-a-quote" variant="primary">Get a Free Quote</Button>
+              <Button href="/locations" variant="secondary">All USA Locations</Button>
             </div>
           </div>
           <div className="rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-sm">
@@ -130,7 +130,7 @@ export default async function StateLocationPage({
           <div className="rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-sm">
             <h3 className="text-base font-bold text-[var(--color-ink)]">Get a {state.name} Quote</h3>
             <p className="mt-2 text-sm text-[var(--color-muted)]">Send your box size and quantity for a fast, free quote.</p>
-            <Button href="/request-a-quote/" variant="primary" className="mt-4 w-full justify-center">Request a Quote</Button>
+            <Button href="/request-a-quote" variant="primary" className="mt-4 w-full justify-center">Request a Quote</Button>
           </div>
         </Container>
       </section>
@@ -154,7 +154,7 @@ export default async function StateLocationPage({
           <h2 className="mt-2 text-2xl font-bold text-[var(--color-ink)]">Custom Cereal Boxes by City in {state.name}</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-3">
             {state.cities.map((c) => (
-              <Link key={c.slug} href={`/locations/${state.slug}/${c.slug}/`} className="rounded-2xl border border-[var(--color-border)] bg-white p-5 transition-shadow hover:shadow-lg">
+              <Link key={c.slug} href={`/locations/${state.slug}/${c.slug}`} className="rounded-2xl border border-[var(--color-border)] bg-white p-5 transition-shadow hover:shadow-lg">
                 <h3 className="text-lg font-bold text-[var(--color-ink)]">{c.name}, {state.abbr}</h3>
                 <p className="mt-1 text-sm text-[var(--color-muted)]">{c.intro.slice(0, 100)}…</p>
                 <span className="mt-2 inline-block text-sm font-semibold text-[var(--color-accent)]">Cereal boxes in {c.name} →</span>
@@ -208,8 +208,8 @@ export default async function StateLocationPage({
           <h2 className="text-2xl font-bold text-white sm:text-3xl">Print Custom Cereal Boxes Anywhere in {state.name}</h2>
           <p className="mt-3 leading-relaxed text-white/75">Send your box size and artwork for a free quote. We'll proof it and ship fast to any {state.name} city.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/request-a-quote/" variant="primary">Get a Free Quote</Button>
-            <Button href="/contact-us/" variant="secondary">Contact Us</Button>
+            <Button href="/request-a-quote" variant="primary">Get a Free Quote</Button>
+            <Button href="/contact-us" variant="secondary">Contact Us</Button>
           </div>
         </Container>
       </section>

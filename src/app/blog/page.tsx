@@ -11,13 +11,13 @@ export const metadata = createMetadata({
   title: "Blog And Resources | The Cereal Boxes",
   description:
     "Guides on cereal box dimensions, materials, blank vs custom boxes, mini cereal boxes, gable packaging and breakfast packaging strategy.",
-  path: "/blog/",
+  path: "/blog",
 });
 
 export default function BlogIndexPage() {
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Blog", path: "/blog/" },
+    { name: "Blog", path: "/blog" },
   ]);
 
   return (
@@ -48,7 +48,7 @@ export default function BlogIndexPage() {
               {blogPosts.map((post) => (
                 <Link
                   key={post.slug}
-                  href={`/blog/${post.slug}/`}
+                  href={`/blog/${post.slug}`}
                   className="rounded-[24px] border border-[rgba(21,36,58,0.08)] bg-white p-4 transition hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(21,36,58,0.08)]"
                 >
                   <div className="relative aspect-[1.1/0.82] overflow-hidden rounded-[20px]">

@@ -12,14 +12,14 @@ export const metadata = createMetadata({
   title: "FAQ | The Cereal Boxes",
   description:
     "Frequently asked questions about custom cereal boxes, printing, materials, dimensions, minimum orders, wholesale production, and cereal packaging support.",
-  path: "/faq/",
+  path: "/faq",
 });
 
 export default function FAQPage() {
   const faqSchema = buildFaqSchema(faqItems);
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "FAQ", path: "/faq/" },
+    { name: "FAQ", path: "/faq" },
   ]);
 
   return (
