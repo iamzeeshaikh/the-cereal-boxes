@@ -225,7 +225,7 @@ export default async function StateLocationPage({
       <section className="bg-[var(--color-ink)] py-14 text-center">
         <Container className="max-w-2xl">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">Print Custom Cereal Boxes Anywhere in {state.name}</h2>
-          <p className="mt-3 leading-relaxed text-white/75">Send your box size and artwork for a free quote. We'll proof it and ship fast to any {state.name} city.</p>
+          <p className="mt-3 leading-relaxed text-white/75">Send your box size and artwork for a free quote. We&apos;ll proof it and ship fast to any {state.name} city.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button href="/request-a-quote" variant="primary">Get a Free Quote</Button>
             <Button href="/contact-us" variant="secondary">Contact Us</Button>

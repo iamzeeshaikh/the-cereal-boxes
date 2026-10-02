@@ -1,3 +1,4 @@
+import { PageExtras } from "@/components/sections/page-extras";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -22,7 +23,7 @@ export default function AboutUsPage() {
     <>
       <PageHero
         eyebrow="About Us"
-        title="A cereal packaging company built for premium presentation, scalable production, and real quote-driven growth."
+        title="Custom cereal packaging, from a first short run to wholesale reorders."
         description="The Cereal Boxes supports cereal brands, private label programs, and promotional packaging projects across the USA with custom cereal box manufacturing, design support, and wholesale production planning."
       />
 
@@ -30,13 +31,11 @@ export default function AboutUsPage() {
         <Container className="grid gap-8 xl:grid-cols-[1fr_0.9fr]">
           <div className="surface-card p-7 sm:p-9">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
-            <h2 className="text-4xl text-[var(--color-ink)]">What makes our approach different</h2>
+            <h2 className="text-4xl text-[var(--color-ink)]">Why we only make cereal packaging</h2>
             <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
-              We focus on a narrow packaging niche so the site, the content, and the commercial
-              message stay aligned around one thing: custom cereal packaging that looks premium,
-              ranks well in search, and converts quote requests from real buyers. That means
-              clearer product architecture, stronger material guidance, and more useful support for
-              dimensions, print, and campaign packaging.
+              We work on one product family: cereal boxes and the packaging around them. That focus
+              means the advice you get on board, size, panels and print comes from projects like
+              yours, and the same team handles your quote, dieline, proof and reorder.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {trustHighlights.slice(0, 4).map((item) => (
@@ -135,6 +134,7 @@ export default function AboutUsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <PageExtras page="about" />
     </>
   );
 }

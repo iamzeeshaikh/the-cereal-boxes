@@ -44,7 +44,7 @@ export default function LocationsHubPage() {
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">USA Cereal Box Printing</span>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight text-[var(--color-ink)] sm:text-4xl">Custom Cereal Boxes Printed Across the USA</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--color-muted)]">
-            From LA breakfast startups and Brooklyn granola makers to Seattle's organic brands and Austin's natural-food scene, we print custom, retail-ready cereal boxes for food brands in every corner of the country. Browse {locationStates.length} states and {totalCities} cities, or{" "}
+            From LA breakfast startups and Brooklyn granola makers to Seattle&apos;s organic brands and Austin&apos;s natural-food scene, we print custom, retail-ready cereal boxes for food brands in every corner of the country. Browse {locationStates.length} states and {totalCities} cities, or{" "}
             <Link href="/request-a-quote" className="font-semibold text-[var(--color-accent)] underline">get a free quote</Link> to start.
           </p>
         </Container>

@@ -1,3 +1,4 @@
+import { PageExtras } from "@/components/sections/page-extras";
 import { QuoteForm } from "@/components/forms/quote-form";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
@@ -61,7 +62,7 @@ export default function RequestQuotePage() {
               <div className="mt-5 grid gap-4 text-sm leading-7 text-[var(--color-muted)]">
                 <p>We review your packaging scope, confirm specs, and recommend the right structure and material path for the project.</p>
                 <p>Our quote process is built for both low MOQ projects and larger wholesale packaging inquiries.</p>
-                <p>Artwork files can be uploaded now and connected to a deeper CRM or quote handling workflow later.</p>
+                <p>Attach artwork, a dieline or a brief if you have one; a description of the product is enough to price the structure.</p>
               </div>
             </div>
 
@@ -89,6 +90,7 @@ export default function RequestQuotePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <PageExtras page="quote" />
     </>
   );
 }

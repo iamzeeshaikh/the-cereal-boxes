@@ -1,3 +1,4 @@
+import { PageExtras } from "@/components/sections/page-extras";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -24,8 +25,8 @@ export default function BlogIndexPage() {
     <>
       <PageHero
         eyebrow="Blog"
-        title="Resources built to support cereal packaging rankings and real buyer decisions."
-        description="Our blog and resource section supports product pages with useful informational content around dimensions, materials, food packaging, structures, and buying decisions."
+        title="Cereal packaging guides for brand owners and buyers."
+        description="Practical guides on cereal box sides and panels, board and finishes, food-safe printing, sustainable packaging, sample formats and launch planning."
       />
 
       <section className="section-space">
@@ -75,6 +76,7 @@ export default function BlogIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <PageExtras page="blog" />
     </>
   );
 }

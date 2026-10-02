@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 export default function LegacyIndustriesRedirect() {
-  redirect("/industries-uses");
+  permanentRedirect("/industries-uses");
 }

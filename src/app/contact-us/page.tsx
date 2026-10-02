@@ -1,3 +1,4 @@
+import { PageExtras } from "@/components/sections/page-extras";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
@@ -53,16 +54,21 @@ export default function ContactUsPage() {
             </div>
 
             <div className="surface-card p-7 sm:p-9">
-              <h3 className="text-3xl text-[var(--color-ink)]">Map and service area</h3>
+              <h3 className="text-3xl text-[var(--color-ink)]">Our office and where we ship</h3>
               <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
-                We serve cereal packaging buyers across the United States while maintaining clear
-                local business information for trust and NAP consistency.
+                We work with cereal brands across the United States from our office in Brooklyn, New
+                York. Finished boxes ship to any US address.
               </p>
-              <div className="mt-6 rounded-[26px] border border-dashed border-[rgba(21,36,58,0.14)] bg-[linear-gradient(135deg,rgba(247,239,216,0.9),rgba(255,255,255,0.96))] p-8 text-sm leading-7 text-[var(--color-muted)]">
-                <p className="font-semibold text-[var(--color-ink)]">Map embed placeholder</p>
-                <p className="mt-2">{siteConfig.address}</p>
-                <p className="mt-2">Nationwide custom cereal packaging support across the USA.</p>
+              <div className="mt-6 overflow-hidden rounded-[26px] border border-[rgba(21,36,58,0.14)]">
+                <iframe
+                  title="Map of The Cereal Boxes office in Brooklyn, New York"
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.address)}&output=embed`}
+                  className="h-72 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
+              <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">{siteConfig.address}</p>
             </div>
 
             <div className="surface-card p-7 sm:p-9">
@@ -92,6 +98,7 @@ export default function ContactUsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <PageExtras page="contact" />
     </>
   );
 }

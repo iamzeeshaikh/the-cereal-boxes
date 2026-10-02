@@ -318,7 +318,7 @@ export default async function CityLocationPage({
       <section className="bg-[var(--color-ink)] py-14 text-center">
         <Container className="max-w-2xl">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to Box Your Cereal in {city.name}?</h2>
-          <p className="mt-3 leading-relaxed text-white/75">Send your box size and artwork for a free, no-obligation quote. We'll proof it for approval and ship fast to {city.name}.</p>
+          <p className="mt-3 leading-relaxed text-white/75">Send your box size and artwork for a free, no-obligation quote. We&apos;ll proof it for approval and ship fast to {city.name}.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button href="/request-a-quote" variant="primary">Get a Free Quote</Button>
             <Button href="/contact-us" variant="secondary">Contact Us</Button>
