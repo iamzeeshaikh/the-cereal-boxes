@@ -101,7 +101,7 @@ export default function HomePage() {
               </div>
 
               <h1 className="mt-6 max-w-4xl text-[2.8rem] leading-[0.94] text-white sm:text-[3.6rem] lg:text-[4.4rem]">
-                Premium custom cereal packaging for modern food brands.
+                Custom cereal boxes for food brands, printed and ready for retail.
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-8 text-[rgba(255,255,255,0.76)] sm:text-lg">
@@ -157,7 +157,7 @@ export default function HomePage() {
                   <div className="relative aspect-[1.04/0.9] overflow-hidden rounded-[1.8rem] bg-[var(--color-shell)]">
                     <Image
                       src="/images/cereal/cereal-boxes.jpg"
-                      alt="Premium custom cereal packaging hero visual."
+                      alt="Custom printed cereal boxes ready for a retail shelf"
                       fill
                       priority
                       sizes="(min-width: 1024px) 34vw, 100vw"

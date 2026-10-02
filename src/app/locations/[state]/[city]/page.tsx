@@ -160,7 +160,7 @@ export default async function CityLocationPage({
       <section className="bg-[var(--color-cream)] py-12">
         <Container className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">On the Ground in {city.name}</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">The {city.name} Food Scene</span>
             <h2 className="mt-2 text-2xl font-bold text-[var(--color-ink)]">{city.sceneHeading}</h2>
             <p className="mt-4 leading-relaxed text-[var(--color-muted)]">{city.localScene}</p>
             <p className="mt-4 leading-relaxed text-[var(--color-muted)]">

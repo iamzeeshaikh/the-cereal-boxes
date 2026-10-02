@@ -2,11 +2,10 @@ import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
-import { contentPages } from "@/data/catalog";
-import { homepageFaqs } from "@/data/site";
+import { faqHubGroups, faqHubItems } from "@/data/faq-hub";
 import { buildBreadcrumbSchema, buildFaqSchema, createMetadata } from "@/lib/seo";
 
-const faqItems = [...homepageFaqs, ...contentPages.slice(0, 6).flatMap((page) => page.faq)].slice(0, 12);
+const faqItems = faqHubItems;
 
 export const metadata = createMetadata({
   title: "FAQ | The Cereal Boxes",
@@ -33,21 +32,15 @@ export default function FAQPage() {
         <Container>
           <div className="surface-card p-7 sm:p-9">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {[
-                ["MOQ and pricing", "Learn how low minimums and wholesale quantities are handled."],
-                ["Design and printing", "See how dielines, artwork, and finishing support works."],
-                ["Turnaround and shipping", "Understand production planning and nationwide delivery."],
-              ].map(([title, copy]) => (
-                <div key={title} className="rounded-[22px] bg-[var(--color-shell)] p-5">
-                  <h2 className="text-2xl text-[var(--color-ink)]">{title}</h2>
-                  <p className="mt-2 text-sm leading-7 text-[var(--color-muted)]">{copy}</p>
+            {faqHubGroups.map((group) => (
+              <div key={group.title} className="mt-10">
+                <h2 className="text-3xl text-[var(--color-ink)]">{group.title}</h2>
+                <p className="mt-2 text-sm leading-7 text-[var(--color-muted)]">{group.intro}</p>
+                <div className="mt-5">
+                  <FAQAccordion items={group.items} />
                 </div>
-              ))}
-            </div>
-            <div className="mt-8">
-              <FAQAccordion items={faqItems} />
-            </div>
+              </div>
+            ))}
           </div>
         </Container>
       </section>

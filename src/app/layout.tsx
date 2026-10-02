@@ -52,17 +52,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-X80NV45WT7"
-          strategy="afterInteractive"
-        />
+        {/* GA4 config and events queue in dataLayer straight away; the gtag and
+            Clarity scripts themselves load only once the page is idle, so they
+            never compete with the hero on a phone, and never for automated
+            browsers (navigator.webdriver), which were skewing traffic. */}
         <Script id="ga4" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X80NV45WT7');`}
         </Script>
         <Script src="/ga4-events.js" strategy="afterInteractive" />
-        {/* Microsoft Clarity — heatmaps, session recordings, rage/dead clicks. */}
-        <Script id="clarity" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "yk7d21q01g");`}
+        <Script id="analytics-loader" strategy="lazyOnload">
+          {`if(!navigator.webdriver){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-X80NV45WT7';document.head.appendChild(s);(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "yk7d21q01g");}`}
         </Script>
         {/* ZeeOps live chat — replaced Zendesk/Zopim. Conversations land in the
             dashboard at chat.zeeops.dev under the `thecerealboxes` site. */}

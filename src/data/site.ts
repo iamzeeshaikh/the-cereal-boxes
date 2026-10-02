@@ -266,7 +266,7 @@ export const industries = [
   },
 ];
 
-export const homepageFaqs = [
+const allHomepageFaqs = [
   {
     question: "Do you offer custom cereal boxes in low minimum quantities?",
     answer:
@@ -378,3 +378,9 @@ export const contactCards = [
     icon: Sparkles,
   },
 ];
+
+/* The homepage keeps eight questions about what we make; ordering, artwork,
+   shipping and reorder questions live on /faq (src/data/faq-hub.ts) so the two
+   pages no longer print the same FAQ set. */
+const HOME_FAQ_KEEP = new Set<string>(["Do you manufacture blank cereal boxes and printed cereal boxes?", "Are food-grade materials available for cereal packaging?", "Are mini cereal boxes available for samples and promotions?", "What finishing options are available for printed cereal boxes?", "Can you support wholesale cereal packaging for repeat orders?", "Do you provide free design support?", "Can you help if I only have an idea and not final artwork?", "Do you offer custom cereal boxes in low minimum quantities?"]);
+export const homepageFaqs = allHomepageFaqs.filter((item) => HOME_FAQ_KEEP.has(item.question));

@@ -249,7 +249,9 @@ export function ContentPageView({
             {page.sections.map((section) => (
               <div key={section.title} className="surface-card p-7 sm:p-9">
                 <h2 className="text-3xl text-[var(--color-ink)] sm:text-4xl">{section.title}</h2>
-                <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">{renderBody(section.body)}</p>
+                {section.body.split("\n\n").map((para, i) => (
+                  <p key={i} className="mt-4 text-base leading-8 text-[var(--color-muted)]">{renderBody(para)}</p>
+                ))}
                 {section.bullets?.length ? (
                   <CheckList className="mt-6" variant="card" items={section.bullets} />
                 ) : null}
