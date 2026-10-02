@@ -1,3 +1,4 @@
+import locationRewrites from "./rewrites/locations.json";
 // USA state + city location pages for The Cereal Boxes.
 // Unique, cereal/CPG-specific copy per place (granola makers, breakfast
 // startups, grocery brands, private label) so nothing overlaps between pages.
@@ -16,6 +17,8 @@ export interface LocationCity {
   deliveryNote: string;
   faqCityAnswer: string;
   stat: string;
+  sections?: { heading: string; body: string; bullets?: string[] }[];
+  faqs?: { question: string; answer: string }[];
 }
 
 export interface LocationState {
@@ -31,9 +34,11 @@ export interface LocationState {
   industries: string[];
   stat: string;
   cities: LocationCity[];
+  sections?: { heading: string; body: string; bullets?: string[] }[];
+  faqs?: { question: string; answer: string }[];
 }
 
-export const locationStates: LocationState[] = [
+const baseLocationStates: LocationState[] = [
   {
     slug: "california", name: "California", abbr: "CA",
     metaTitle: "Custom Cereal Boxes in California | The Cereal Boxes",
@@ -237,11 +242,11 @@ export const locationStates: LocationState[] = [
   {
     slug: "illinois", name: "Illinois", abbr: "IL",
     metaTitle: "Custom Cereal Boxes in Illinois | The Cereal Boxes",
-    metaDescription: "Custom cereal boxes for Illinois food brands. Based in Bloomington, IL, we serve Chicago and statewide brands with fast, local turnaround. Free quote.",
+    metaDescription: "Custom cereal boxes for Illinois food brands, from Chicago CPG startups to Central Illinois granola makers. Retail-ready printing, low minimums. Free quote.",
     h1: "Custom Cereal Boxes for Illinois Food Brands",
-    intro: "Illinois is our home state — we're based in Bloomington — and a heartland of American food manufacturing. We print custom cereal boxes for Chicago and statewide brands, often with a genuine local advantage.",
-    sceneHeading: "Our Home State — Chicago to Central Illinois",
-    marketScene: "Illinois is at the center of the country's food industry, from Chicago's CPG and grocery giants to a broad base of makers statewide. Chicago's food startups, the private-label programs behind Midwest grocers, and the granola and breakfast makers across Central Illinois all need retail-ready cereal packaging. As a printer based in Bloomington, we serve Illinois brands with short lead times and an understanding of the local food scene — from a first retail run to a full grocery rollout.",
+    intro: "Illinois is a heartland of American food manufacturing. We print custom cereal boxes for Chicago and statewide brands, from a first retail run to a full grocery rollout.",
+    sceneHeading: "Chicago to Central Illinois",
+    marketScene: "Illinois is at the center of the country's food industry, from Chicago's CPG and grocery giants to a broad base of makers statewide. Chicago's food startups, the private-label programs behind Midwest grocers, and the granola and breakfast makers across Central Illinois all need retail-ready cereal packaging. We serve Illinois brands with clear production planning and an understanding of the Midwest grocery scene — from a first retail run to a full grocery rollout.",
     industries: [
       "CPG and grocery food brands",
       "DTC and startup breakfast brands",
@@ -250,7 +255,7 @@ export const locationStates: LocationState[] = [
       "Farmers-market and craft-food sellers",
       "Kids and novelty cereal makers",
     ],
-    stat: "Based in Bloomington, IL",
+    stat: "A heartland of US food manufacturing",
     cities: [
       { slug: "chicago", name: "Chicago",
         metaTitle: "Custom Cereal Boxes in Chicago, IL | The Cereal Boxes",
@@ -266,16 +271,16 @@ export const locationStates: LocationState[] = [
         stat: "In-state supply for Chicago" },
       { slug: "bloomington", name: "Bloomington",
         metaTitle: "Custom Cereal Boxes in Bloomington, IL | The Cereal Boxes",
-        metaDescription: "Custom cereal boxes printed locally from Bloomington, IL. Fast local turnaround and low minimums for Central Illinois food brands. Free quote.",
+        metaDescription: "Custom cereal boxes for Bloomington and Central Illinois food brands. Retail-ready printing, low minimums, and delivery to your door. Free quote.",
         h1: "Custom Cereal Boxes in Bloomington, IL",
-        intro: "Bloomington is our home base, which makes us a genuinely local printer for Central Illinois food brands. We produce custom cereal boxes with short lead times and hands-on support.",
-        sceneHeading: "Your Local Bloomington Box Printer",
-        localScene: "Bloomington-Normal anchors Central Illinois with a steady base of food makers, farmers-market sellers, and small grocery brands. As a cereal-box printer headquartered right here, we know the local market and can serve area brands directly — quick reorders for grocery and market sellers, and hands-on help getting a first dieline print-ready. Whether you sell at a Twin Cities market or ship to regional grocers, buying local shortens lead times and simplifies proofing.",
+        intro: "Bloomington sits at the center of Illinois farm country, and its food makers need packaging that looks ready for a regional grocery shelf. We produce custom cereal boxes for Central Illinois brands with hands-on support.",
+        sceneHeading: "Packaging for Bloomington-Normal Food Makers",
+        localScene: "Bloomington-Normal anchors Central Illinois with a steady base of food makers, farmers-market sellers, and small grocery brands. We serve area brands with quick reorders for grocery and market sellers and hands-on help getting a first dieline print-ready. Whether you sell at a Twin Cities market or ship to regional grocers, a box built for the shelf from the first proof keeps the launch simple.",
         districts: ["Downtown Bloomington", "Normal", "Uptown Normal", "East Bloomington", "Central Illinois"],
         signatureSector: "local Central Illinois food makers",
-        deliveryNote: "As a Bloomington-based printer, we serve Bloomington-Normal and Central Illinois food brands directly, with short lead times, low minimums, and easy reorders.",
-        faqCityAnswer: "Yes — Bloomington is our home base, so we're your local printer. We produce custom cereal boxes for Bloomington-Normal and Central Illinois food brands with short local lead times.",
-        stat: "Our Bloomington headquarters" },
+        deliveryNote: "We ship to Bloomington-Normal and Central Illinois food brands with clear delivery dates, low minimums, and easy reorders.",
+        faqCityAnswer: "Yes. We produce custom cereal boxes for Bloomington-Normal and Central Illinois food brands and ship them to your door, with a proof before anything prints.",
+        stat: "Heart of Central Illinois farm country" },
     ],
   },
   {
@@ -367,6 +372,19 @@ export const locationStates: LocationState[] = [
     ],
   },
 ];
+
+/*
+ * Per-place sections and FAQs live in rewrites/locations.json, keyed "state"
+ * and "state/city". Without them every city page carried the same ten FAQs with
+ * only the city name swapped.
+ */
+type PlaceRewrite = Partial<LocationCity & LocationState>;
+const placeRewrites = locationRewrites as Record<string, PlaceRewrite>;
+export const locationStates: LocationState[] = baseLocationStates.map((state) => ({
+  ...state,
+  ...(placeRewrites[state.slug] ?? {}),
+  cities: state.cities.map((city) => ({ ...city, ...(placeRewrites[`${state.slug}/${city.slug}`] ?? {}) })),
+}));
 
 // ── Varied internal linking: unique target + anchor + sentence per page ──
 export const CEREAL_LINK_POOL = [

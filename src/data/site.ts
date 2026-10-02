@@ -20,10 +20,11 @@ export const siteConfig = {
   email: "Info@thecerealboxes.com",
   phone: "(503) 461-4788",
   phoneHref: "tel:+15034614788",
-  address: "2975 Coburn Hollow Road Bloomington, IL 61701 United States",
-  city: "Bloomington",
-  state: "IL",
-  postalCode: "61701",
+  address: "1639 70th St, Brooklyn, NY 11204, United States",
+  streetAddress: "1639 70th St",
+  city: "Brooklyn",
+  state: "NY",
+  postalCode: "11204",
   country: "US",
   description:
     "The Cereal Boxes manufactures premium custom cereal boxes, printed cereal packaging, mini cereal boxes, blank cereal boxes, cereal mylar bags, and retail-ready food packaging for brands across the USA.",
@@ -373,7 +374,7 @@ export const contactCards = [
   {
     title: "Office Address",
     value: siteConfig.address,
-    href: "https://maps.google.com/?q=2975+Coburn+Hollow+Road+Bloomington+IL+61701",
+    href: "https://maps.google.com/?q=1639+70th+St+Brooklyn+NY+11204",
     icon: Sparkles,
   },
 ];

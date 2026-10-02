@@ -1,3 +1,6 @@
+import pageRewrites from "./rewrites/pages.json";
+import blogRewrites from "./rewrites/blogs.json";
+
 export type FAQ = {
   question: string;
   answer: string;
@@ -75,7 +78,7 @@ const productFaqs = {
   ],
 };
 
-export const contentPages: ContentPage[] = [
+const baseContentPages: ContentPage[] = [
   {
     slug: "cereal-boxes",
     kind: "category",
@@ -1706,7 +1709,7 @@ export const contentPages: ContentPage[] = [
   },
 ];
 
-export const blogPosts: BlogPost[] = [
+const baseBlogPosts: BlogPost[] = [
   {
     slug: "cereal-box-design-tips-retail-shelf",
     title: "Cereal Box Design Tips to Stand Out on the Retail Shelf",
@@ -1917,7 +1920,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
-    faq: contentPages.find((page) => page.slug === "cereal-box-dimensions")?.faq ?? [],
+    faq: baseContentPages.find((page) => page.slug === "cereal-box-dimensions")?.faq ?? [],
     relatedSlugs: ["cereal-box-dimensions", "12-oz-cereal-box", "standard-cereal-packaging"],
   },
   {
@@ -2114,6 +2117,22 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
+/*
+ * Page and post copy written per page lives in rewrites/*.json and replaces the
+ * original fields here. The originals were two short sections plus a template,
+ * which made sibling pages 80-88% identical; every rewritten page now carries
+ * its own sections, specs and FAQs.
+ */
+export const contentPages: ContentPage[] = baseContentPages.map((page) => ({
+  ...page,
+  ...((pageRewrites as Record<string, Partial<ContentPage>>)[page.slug] ?? {}),
+}));
+
+export const blogPosts: BlogPost[] = baseBlogPosts.map((post) => ({
+  ...post,
+  ...((blogRewrites as Record<string, Partial<BlogPost>>)[post.slug] ?? {}),
+}));
+
 export const noindexSlugs = new Set<string>([]);
 
 export function getContentPageBySlug(slug: string) {
@@ -2186,6 +2205,10 @@ export function buildExpandedFaqs(page: ContentPage): FAQ[] {
         "Use the quote form to share your product type, dimensions, quantity, material preferences, printing needs, and any artwork or packaging brief so we can prepare a custom quote.",
     },
   ];
+
+  // A page that carries its own full FAQ set gets only its own questions; the
+  // generic set below repeated the same answers on 32 pages.
+  if (page.faq.length >= 8) return page.faq;
 
   const merged = [...page.faq];
 

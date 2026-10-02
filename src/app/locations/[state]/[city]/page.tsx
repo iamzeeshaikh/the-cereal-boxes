@@ -87,7 +87,7 @@ export default async function CityLocationPage({
     "Private-label and contract runs",
   ];
 
-  const faqs: Array<{ question: string; answer: string }> = [
+  const templateFaqs: Array<{ question: string; answer: string }> = [
     { question: `Do you print custom cereal boxes for ${city.name} brands?`, answer: city.faqCityAnswer },
     { question: `What is the minimum order for ${city.name} food brands?`, answer: `Our minimums stay low so ${city.name} startups and small brands can launch without a huge first run, and the per-box price drops as volume grows. Tell us your target quantity for exact pricing.` },
     { question: `Are your cereal boxes food-grade and safe for direct contact?`, answer: `Yes. We offer food-grade board and liner options suitable for cereal and dry-food contact, and we can pair boxes with liners or ${city.name}-bound mylar bags for freshness where needed.` },
@@ -99,6 +99,7 @@ export default async function CityLocationPage({
     { question: `Do you handle wholesale and private-label runs?`, answer: `Yes. We produce wholesale and private-label cereal boxes at volume for ${city.name} brands, contract manufacturers, and grocery programs, with consistent color and structure on every reorder.` },
     { question: `How fast can you ship cereal boxes to ${city.name}?`, answer: `Most orders print and ship on a reliable timeline to every ${city.name} address. If you have a retail launch or promo deadline, tell us and we'll confirm timing up front.` },
   ];
+  const faqs = city.faqs?.length ? city.faqs : templateFaqs;
 
   const schema = [
     buildBreadcrumbSchema([
@@ -180,6 +181,24 @@ export default async function CityLocationPage({
         </Container>
       </section>
 
+
+      {city.sections?.length ? (
+        <section className="py-12">
+          <Container className="max-w-4xl space-y-10">
+            {city.sections.map((sec) => (
+              <div key={sec.heading}>
+                <h2 className="text-2xl font-bold text-[var(--color-ink)]">{sec.heading}</h2>
+                <p className="mt-4 leading-relaxed text-[var(--color-muted)]">{sec.body}</p>
+                {sec.bullets?.length ? (
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--color-muted)]">
+                    {sec.bullets.map((b) => <li key={b}>{b}</li>)}
+                  </ul>
+                ) : null}
+              </div>
+            ))}
+          </Container>
+        </section>
+      ) : null}
       {/* Box styles grid */}
       <section className="py-12">
         <Container>

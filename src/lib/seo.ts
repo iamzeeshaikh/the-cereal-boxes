@@ -90,7 +90,7 @@ export function buildOrganizationSchema() {
     telephone: siteConfig.phone,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "2975 Coburn Hollow Road",
+      streetAddress: siteConfig.streetAddress,
       addressLocality: siteConfig.city,
       addressRegion: siteConfig.state,
       postalCode: siteConfig.postalCode,
@@ -120,7 +120,7 @@ export function buildLocalBusinessSchema() {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "2975 Coburn Hollow Road",
+      streetAddress: siteConfig.streetAddress,
       addressLocality: siteConfig.city,
       addressRegion: siteConfig.state,
       postalCode: siteConfig.postalCode,

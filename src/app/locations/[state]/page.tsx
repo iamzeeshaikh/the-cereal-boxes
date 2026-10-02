@@ -55,7 +55,7 @@ export default async function StateLocationPage({
     { pre: `Whatever your product, there's a fit — our `, post: ` included.` },
   ], state.slug, 1);
 
-  const faqs: Array<{ question: string; answer: string }> = [
+  const templateFaqs: Array<{ question: string; answer: string }> = [
     { question: `Do you print custom cereal boxes across ${state.name}?`, answer: `Yes. We print and ship custom cereal boxes to food brands across ${state.name}, including ${state.cities.map((c) => c.name).join(", ")} and surrounding areas. Send your dieline or artwork for a quote.` },
     { question: `What is the minimum order?`, answer: `Minimums stay low so smaller ${state.name} brands can launch comfortably, with better per-unit pricing as volumes grow. Share your target quantity for a tailored quote.` },
     { question: `Are your cereal boxes food-grade?`, answer: `Yes — we offer food-grade board and liner options suitable for cereal and dry-food contact, plus mylar bags for freshness where ${state.name} brands need them.` },
@@ -67,6 +67,7 @@ export default async function StateLocationPage({
     { question: `Do you handle wholesale and private label?`, answer: `Yes. We produce wholesale and private-label cereal boxes at volume for ${state.name} brands, contract manufacturers, and grocery programs, with consistent reorders.` },
     { question: `How fast can you ship across ${state.name}?`, answer: `Most orders print and ship on a reliable timeline to every ${state.name} address. If you have a launch deadline, tell us and we'll confirm timing up front.` },
   ];
+  const faqs = state.faqs?.length ? state.faqs : templateFaqs;
 
   const schema = [
     buildBreadcrumbSchema([
@@ -134,6 +135,24 @@ export default async function StateLocationPage({
           </div>
         </Container>
       </section>
+
+      {state.sections?.length ? (
+        <section className="py-12">
+          <Container className="max-w-4xl space-y-10">
+            {state.sections.map((sec) => (
+              <div key={sec.heading}>
+                <h2 className="text-2xl font-bold text-[var(--color-ink)]">{sec.heading}</h2>
+                <p className="mt-4 leading-relaxed text-[var(--color-muted)]">{sec.body}</p>
+                {sec.bullets?.length ? (
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--color-muted)]">
+                    {sec.bullets.map((b) => <li key={b}>{b}</li>)}
+                  </ul>
+                ) : null}
+              </div>
+            ))}
+          </Container>
+        </section>
+      ) : null}
 
       <section className="bg-[var(--color-cream)] py-12">
         <Container className="max-w-4xl">

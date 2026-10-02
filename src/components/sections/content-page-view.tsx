@@ -358,41 +358,46 @@ export function ContentPageView({
 }
 
 function buildSpecRows(page: ContentPage) {
+  // Each row prefers the page's own spec and falls back to the shared wording
+  // only when the page has none, so two pages no longer print the same table.
+  const own = (re: RegExp) => page.specs.find((item) => re.test(item.label))?.value;
   return [
     {
       label: "Material",
       value:
-        page.specs.find((item) => /material/i.test(item.label))?.value ||
+        own(/material|board/i) ||
         "SBS paperboard, kraft board, cardboard retail cartons, and related cereal packaging board options.",
     },
     {
       label: "Printing",
       value:
-        page.specs.find((item) => /print/i.test(item.label))?.value ||
+        own(/print/i) ||
         "CMYK and Pantone-led print workflows with support for retail graphics, nutrition panels, and barcode placement.",
     },
     {
       label: "Finishing",
       value:
+        own(/finish|coating/i) ||
         "Matte, gloss, aqueous coating, soft-touch, foil, embossing, debossing, inserts, and optional window patching.",
     },
     {
       label: "Sizes",
       value:
+        own(/size|dimension/i) ||
         "Custom sizes available based on cereal weight, inner bag requirements, shelf orientation, and case-pack planning.",
     },
     {
       label: "MOQ",
-      value: "Low MOQ options available, with support for larger wholesale and repeat-order programs.",
+      value: own(/moq|minimum/i) || "Low MOQ options available, with support for larger wholesale and repeat-order programs.",
     },
     {
       label: "Turnaround",
       value:
+        own(/turnaround|lead time|production/i) ||
         "Fast quote handling and production planning based on quantity, print complexity, and finishing requirements.",
     },
   ];
 }
-
 function buildGallery(page: ContentPage) {
   return [
     {
