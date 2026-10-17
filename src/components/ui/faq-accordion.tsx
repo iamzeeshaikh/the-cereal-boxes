@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { FaqAnswer } from "@/components/ui/faq-answer";
 
 type FAQAccordionProps = {
   items: Array<{ question: string; answer: string }>;
@@ -54,7 +55,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
             >
               <div className="overflow-hidden">
                 <p className="px-5 pb-5 text-sm leading-7 text-[var(--color-muted)] sm:px-6 sm:pb-6">
-                  {item.answer}
+                  <FaqAnswer text={item.answer} />
                 </p>
               </div>
             </div>

@@ -98,7 +98,7 @@ export default function ContactUsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <PageExtras page="contact" />
+      <PageExtras page="contact" route="/contact-us" />
     </>
   );
 }

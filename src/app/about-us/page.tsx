@@ -134,7 +134,7 @@ export default function AboutUsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <PageExtras page="about" />
+      <PageExtras page="about" route="/about-us" />
     </>
   );
 }

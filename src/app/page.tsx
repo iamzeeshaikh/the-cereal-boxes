@@ -1,3 +1,4 @@
+import { withExtras, forSchema } from "@/lib/page-faqs";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -35,7 +36,8 @@ export const metadata = createMetadata({
 
 export default function HomePage() {
   const featuredPages = contentPages.filter((page) => featuredHomeSlugs.includes(page.slug));
-  const faqSchema = buildFaqSchema(homepageFaqs);
+  const homeFaqs = withExtras("/", homepageFaqs);
+  const faqSchema = buildFaqSchema(forSchema(homeFaqs));
   const heroFeaturedCards = [
     {
       title: "Custom Cereal Boxes",
@@ -400,7 +402,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="mt-10">
-            <FAQAccordion items={homepageFaqs} />
+            <FAQAccordion items={homeFaqs} />
           </div>
         </Container>
       </section>

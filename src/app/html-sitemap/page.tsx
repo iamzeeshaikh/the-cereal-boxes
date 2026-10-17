@@ -1,3 +1,4 @@
+import { ExtraFaqs } from "@/components/sections/extra-faqs";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -54,6 +55,7 @@ export default function HtmlSitemapPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <ExtraFaqs route="/html-sitemap" />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { withExtras, forSchema } from "@/lib/page-faqs";
+import { FaqAnswer } from "@/components/ui/faq-answer";
 import Link from "next/link";
 import { Check, ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -99,7 +101,7 @@ export default async function CityLocationPage({
     { question: `Do you handle wholesale and private-label runs?`, answer: `Yes. We produce wholesale and private-label cereal boxes at volume for ${city.name} brands, contract manufacturers, and grocery programs, with consistent color and structure on every reorder.` },
     { question: `How fast can you ship cereal boxes to ${city.name}?`, answer: `Most orders print and ship on a reliable timeline to every ${city.name} address. If you have a retail launch or promo deadline, tell us and we'll confirm timing up front.` },
   ];
-  const faqs = city.faqs?.length ? city.faqs : templateFaqs;
+  const faqs = withExtras(basePath, city.faqs?.length ? city.faqs : templateFaqs);
 
   const schema = [
     buildBreadcrumbSchema([
@@ -113,7 +115,7 @@ export default async function CityLocationPage({
       description: city.metaDescription,
       path: basePath,
     }),
-    buildFaqSchema(faqs),
+    buildFaqSchema(forSchema(faqs)),
   ];
 
   return (
@@ -307,7 +309,7 @@ export default async function CityLocationPage({
                   {f.question}
                   <span className="text-xl text-[var(--color-accent)] group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">{f.answer}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]"><FaqAnswer text={f.answer} /></p>
               </details>
             ))}
           </div>

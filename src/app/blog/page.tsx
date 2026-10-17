@@ -76,7 +76,7 @@ export default function BlogIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <PageExtras page="blog" />
+      <PageExtras page="blog" route="/blog" />
     </>
   );
 }

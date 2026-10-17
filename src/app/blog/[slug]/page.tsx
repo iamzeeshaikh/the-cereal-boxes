@@ -1,3 +1,4 @@
+import { withExtras, forSchema } from "@/lib/page-faqs";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -64,7 +65,8 @@ export default async function BlogPostPage({
     .map((relatedSlug) => getContentPageBySlug(relatedSlug))
     .filter((page): page is NonNullable<typeof page> => Boolean(page));
 
-  const faqSchema = buildFaqSchema(post.faq);
+  const postFaqs = withExtras(`/blog/${slug}`, post.faq);
+  const faqSchema = buildFaqSchema(forSchema(postFaqs));
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
     { name: "Blog", path: "/blog" },
@@ -127,7 +129,7 @@ export default async function BlogPostPage({
                 Common follow-up questions
               </h2>
               <div className="mt-6">
-              <FAQAccordion items={post.faq} />
+              <FAQAccordion items={postFaqs} />
               </div>
             </div>
           </div>

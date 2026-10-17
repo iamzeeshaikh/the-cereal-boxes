@@ -90,7 +90,7 @@ export default function RequestQuotePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <PageExtras page="quote" />
+      <PageExtras page="quote" route="/request-a-quote" />
     </>
   );
 }

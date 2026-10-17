@@ -1,3 +1,4 @@
+import { ExtraFaqs } from "@/components/sections/extra-faqs";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
@@ -77,6 +78,7 @@ export default function LocationsHubPage() {
           </div>
         </Container>
       </section>
+      <ExtraFaqs route="/locations" />
     </>
   );
 }

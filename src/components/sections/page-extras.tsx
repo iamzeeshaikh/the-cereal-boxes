@@ -2,10 +2,12 @@ import { Container } from "@/components/ui/container";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { pageExtras } from "@/data/page-extras";
 import { buildFaqSchema } from "@/lib/seo";
+import { withExtras, extraHeading, forSchema } from "@/lib/page-faqs";
 
 /* Company-page sections and FAQs from src/data/page-extras.ts. */
-export function PageExtras({ page }: { page: keyof typeof pageExtras }) {
+export function PageExtras({ page, route }: { page: keyof typeof pageExtras; route: string }) {
   const extra = pageExtras[page];
+  const faqs = withExtras(route, extra.faqs);
   return (
     <section className="pb-16">
       <Container className="grid gap-8">
@@ -22,15 +24,15 @@ export function PageExtras({ page }: { page: keyof typeof pageExtras }) {
             ) : null}
           </div>
         ))}
-        {extra.faqs.length ? (
+        {faqs.length ? (
           <div className="surface-card p-7 sm:p-9">
-            <h2 className="text-3xl text-[var(--color-ink)] sm:text-4xl">Questions about this page</h2>
+            <h2 className="text-3xl text-[var(--color-ink)] sm:text-4xl">{extra.faqs.length ? "Questions about this page" : extraHeading(route)}</h2>
             <div className="mt-6">
-              <FAQAccordion items={extra.faqs} />
+              <FAQAccordion items={faqs} />
             </div>
             <script
               type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqSchema(extra.faqs)) }}
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqSchema(forSchema(faqs))) }}
             />
           </div>
         ) : null}
