@@ -30,6 +30,13 @@ export default function TermsConditionsPage() {
           ],
         },
         {
+          title: "Online orders",
+          body: [
+            "Products ordered through the website are sold in runs of 100 boxes at $56.00 per design on our standard printed build, with free shipping to the United States, the United Kingdom, Canada and Australia.",
+            "Payment is by PayPal invoice or bank transfer invoice after you approve your free digital proof, or cash on delivery for US and Canadian addresses. No card details are taken on this website, and nothing is printed before you approve the proof.",
+          ],
+        },
+        {
           title: "Production relationship",
           body: [
             "A packaging project is not considered finalized until specifications, pricing, and related terms are approved in writing through the formal order process.",

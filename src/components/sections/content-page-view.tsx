@@ -13,12 +13,12 @@ import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { ProductGallery } from "@/components/ui/product-gallery";
 import type { ContentPage } from "@/data/catalog";
 import { buildExpandedFaqs } from "@/data/catalog";
-import { PRODUCT_UNIT_PRICE_DISPLAY } from "@/lib/seo";
+import { OrderBox } from "@/components/order/order-box";
+import { buildGallery } from "@/lib/gallery";
 
 const trustPoints = ["Low MOQ", "Free Design Support", "Fast Turnaround"];
 // Same constant the Product Offer price is built from, so the price shown on
 // the page and the price in the structured data can never drift apart.
-const startingPrice = PRODUCT_UNIT_PRICE_DISPLAY;
 
 // Render section body text, turning inline [anchor](/slug/) markers into
 // contextual internal links so links sit naturally inside the prose.
@@ -88,19 +88,7 @@ export function ContentPageView({
                   appeal, reliable production planning, and a cereal packaging partner that can
                   support both launch-stage projects and repeat wholesale orders.
                 </p>
-                {showStartingPrice ? (
-                  <div className="mt-5 inline-flex flex-wrap items-center gap-3 rounded-[20px] border border-[rgba(21,36,58,0.08)] bg-[var(--color-shell)] px-4 py-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-muted)]">
-                      Starting at
-                    </span>
-                    <span className="text-2xl font-semibold text-[var(--color-ink)]">
-                      {startingPrice}
-                    </span>
-                    <span className="text-sm leading-7 text-[var(--color-muted)]">
-                      per box for custom cereal packaging quote requests
-                    </span>
-                  </div>
-                ) : null}
+                {showStartingPrice ? <OrderBox slug={page.slug} name={page.title} /> : null}
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button href="/request-a-quote" variant="secondary">
                     Request a Quote
@@ -397,35 +385,6 @@ function buildSpecRows(page: ContentPage) {
       value:
         own(/turnaround|lead time|production/i) ||
         "Fast quote handling and production planning based on quantity, print complexity, and finishing requirements.",
-    },
-  ];
-}
-function buildGallery(page: ContentPage) {
-  return [
-    {
-      label: "Main mockup",
-      image: page.image,
-      alt: page.imageAlt,
-    },
-    {
-      label: "Close-up printing",
-      image: "/images/cereal/custom-printed-cereal-boxes.jpg",
-      alt: "Close-up cereal box printing reference.",
-    },
-    {
-      label: "Dieline planning",
-      image: "/images/cereal/cereal-box-dimensions.jpg",
-      alt: "Cereal box dimensions and dieline planning visual.",
-    },
-    {
-      label: "Packaging variations",
-      image:
-        page.slug === "mini-cereal-boxes" || page.slug === "small-cereal-boxes"
-          ? "/images/cereal/mini-cereal-boxes.jpg"
-          : page.slug === "blank-cereal-boxes" || page.slug === "plain-cereal-boxes"
-            ? "/images/cereal/blank-cereal-boxes.jpg"
-            : "/images/cereal/cereal-mylar-bags.jpg",
-      alt: "Cereal packaging variation reference.",
     },
   ];
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { siteConfig } from "@/data/site";
+import { CURRENCY, HANDLING_DAYS, PACK_PRICE_TEXT, PACK_QTY, SHIP_COUNTRIES } from "@/lib/order";
 
 type MetadataInput = {
   title: string;
@@ -184,24 +185,7 @@ export function buildFaqSchema(faqs: Array<{ question: string; answer: string }>
   };
 }
 
-/**
- * Single source of truth for the advertised per-unit price. It is derived from
- * the on-site quote configurator (src/data/configurator.ts + QTY_SCALE in
- * box-configurator.tsx): the cheapest build (kraft board, unprinted) at the
- * 10,000-unit tier, low estimate band → (0.95 - 0.18) × 0.82 × 0.88 ≈ $0.56.
- *
- * The same constant drives the Offer price in Product schema AND the visible
- * "Starting at $0.56 per box" line on every product page, so a merchant
- * listing can never advertise a price the landing page does not show.
- */
-export const PRODUCT_UNIT_PRICE = 0.56;
-export const PRODUCT_PRICE_CURRENCY = "USD";
-
-/** "$0.56" — the visible form of PRODUCT_UNIT_PRICE. */
-export const PRODUCT_UNIT_PRICE_DISPLAY = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: PRODUCT_PRICE_CURRENCY,
-}).format(PRODUCT_UNIT_PRICE);
+export const PRODUCT_PRICE_CURRENCY = CURRENCY;
 
 /**
  * priceValidUntil is computed at build time as build date + 1 year, so it never
@@ -220,18 +204,11 @@ export function buildProductSchema(input: {
   image: string;
   category: string;
   sku?: string;
-  unitPrice?: number;
   additionalProperty?: Array<{ name: string; value: string }>;
 }) {
   // Canonical URLs on thecerealboxes.com never carry a trailing slash
   // (the server 308-redirects /x/ to /x), so strip it for schema URLs.
   const productUrl = canonicalUrl(input.path);
-  // Never conditional: a product that arrives without an explicit unit price
-  // still ships with the site's advertised price, never a priceless Offer.
-  const price =
-    typeof input.unitPrice === "number" && input.unitPrice > 0
-      ? input.unitPrice
-      : PRODUCT_UNIT_PRICE;
   const sku =
     input.sku ?? input.path.replace(/\/+$/, "").split("/").filter(Boolean).pop() ?? "cereal-box";
 
@@ -252,11 +229,15 @@ export function buildProductSchema(input: {
       "@type": "Organization",
       name: siteConfig.name,
     },
+    // The online pack price from src/lib/order.ts (100 boxes for $56.00, owner
+    // 2026-10-27): the same constant the order box, the checkout, /api/order and
+    // /merchant-feed.xml read. eligibleQuantity says the price is for 100 boxes.
     offers: {
       "@type": "Offer",
       url: productUrl,
       priceCurrency: PRODUCT_PRICE_CURRENCY,
-      price: price.toFixed(2),
+      price: PACK_PRICE_TEXT,
+      eligibleQuantity: { "@type": "QuantitativeValue", value: PACK_QTY, unitCode: "C62" },
       priceValidUntil: priceValidUntil(),
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
@@ -265,21 +246,23 @@ export function buildProductSchema(input: {
         name: siteConfig.name,
         url: siteConfig.siteUrl,
       },
-      // Mirrors /shipping-policy: nationwide US delivery is offered, but the
-      // policy states timelines vary by project and are confirmed at quoting,
-      // so no fixed handling/transit day counts are advertised here.
-      shippingDetails: {
+      // Mirrors /shipping-policy: free shipping to the four countries, production
+      // two to three weeks (10-15 business days) after proof approval.
+      shippingDetails: SHIP_COUNTRIES.map((c) => ({
         "@type": "OfferShippingDetails",
-        shippingDestination: {
-          "@type": "DefinedRegion",
-          addressCountry: "US",
+        shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "USD" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: c.code },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: HANDLING_DAYS[0], maxValue: HANDLING_DAYS[1], unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: c.transit[0], maxValue: c.transit[1], unitCode: "DAY" },
         },
-      },
-      // Mirrors /refund-returns-policy: custom-produced packaging, returns
-      // generally not accepted after production approval.
+      })),
+      // Mirrors /refund-returns-policy: custom-produced packaging is not returnable;
+      // defective or damaged orders are put right.
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
-        applicableCountry: "US",
+        applicableCountry: SHIP_COUNTRIES.map((c) => c.code),
         returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
         url: `${siteConfig.siteUrl}/refund-returns-policy`,
       },

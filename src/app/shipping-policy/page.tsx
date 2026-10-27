@@ -3,7 +3,7 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Shipping Policy | The Cereal Boxes",
-  description: "Read the shipping policy for custom cereal box orders from The Cereal Boxes.",
+  description: "Free shipping to the US, UK, Canada and Australia on online cereal box orders, with production and delivery times.",
   path: "/shipping-policy",
 });
 
@@ -16,10 +16,19 @@ export default function ShippingPolicyPage() {
       description="This page explains how delivery timing and shipping expectations are handled for custom cereal packaging projects."
       sections={[
         {
-          title: "Shipping timelines",
+          title: "Where we ship and what it costs",
           body: [
-            "Shipping timelines vary based on project scope, quantity, printing complexity, finishing requirements, and destination.",
-            "Estimated turnaround and delivery expectations are discussed during the quoting process and confirmed before production begins.",
+            "Online orders ship free to addresses in the United States, the United Kingdom, Canada and Australia. The price shown on the product page and at checkout already includes delivery, with no minimum order value.",
+            "Prices are in US dollars. For orders outside the United States, any import duties or taxes charged by the destination country are paid by the recipient.",
+            "For delivery to any other country, request a quote with your country and we confirm the shipping cost before you order.",
+          ],
+        },
+        {
+          title: "Production and delivery times",
+          body: [
+            "Production usually takes about two to three weeks (10 to 15 business days) after you approve your proof.",
+            "After dispatch, delivery usually takes 2 to 5 business days in the United States and 5 to 10 business days to the United Kingdom, Canada and Australia.",
+            "Large or specialty quoted projects can run on a different timeline, which is confirmed during quoting before production begins.",
           ],
         },
         {

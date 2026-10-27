@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2, MessageSquare, Phone, Upload } from "lucide-react";
 
@@ -23,7 +23,7 @@ export type ConfiguratorConfig = {
   finishes: ConfigOption[];
   quantities: number[];
   addOns: ConfigOption[];
-  /** Trust points listed under the estimate. */
+  /** Trust points listed under the quote panel. */
   assurances: string[];
   phone: string;
   /** Where the "Talk to an expert" button points. */
@@ -37,24 +37,7 @@ type Props = {
   id?: string;
 };
 
-const QTY_SCALE: Array<[number, number]> = [
-  [10000, 0.82],
-  [5000, 1.0],
-  [2500, 1.28],
-  [1000, 1.65],
-  [500, 2.1],
-  [250, 2.75],
-  [100, 3.4],
-  [1, 4.2],
-];
-
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
-
-function priceOf(options: ConfigOption[], ids: Iterable<string>) {
-  let total = 0;
-  for (const id of ids) total += options.find((option) => option.id === id)?.price ?? 0;
-  return total;
-}
 
 function labelsOf(options: ConfigOption[], ids: Iterable<string>) {
   const labels = [...ids].map((id) => options.find((option) => option.id === id)?.label ?? id);
@@ -98,18 +81,6 @@ export function BoxConfigurator({ productName, config, id = "configurator" }: Pr
   function toggle(list: string[], setList: (next: string[]) => void, value: string) {
     setList(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
   }
-
-  const estimate = useMemo(() => {
-    if (!material || !effectiveQuantity) return null;
-    const base = config.materials.find((option) => option.id === material)?.price ?? 1.2;
-    const scale = QTY_SCALE.find(([threshold]) => effectiveQuantity >= threshold)?.[1] ?? 4.2;
-    const extras =
-      priceOf(config.printing, printing) +
-      priceOf(config.finishes, finishes) +
-      priceOf(config.addOns, addOns);
-    const total = (base + extras) * scale * effectiveQuantity;
-    return { low: Math.round(total * 0.88), high: Math.round(total * 1.14) };
-  }, [material, effectiveQuantity, printing, finishes, addOns, config]);
 
   const sizeLabel =
     size === "custom"
@@ -163,10 +134,6 @@ export function BoxConfigurator({ productName, config, id = "configurator" }: Pr
     data.set("quantity", effectiveQuantity ? String(effectiveQuantity) : "Not selected");
     data.set("addOns", labelsOf(config.addOns, addOns) || "None");
     data.set("designSupport", designHelp ? "Yes" : "No");
-    data.set(
-      "estimatedBudget",
-      estimate ? `$${estimate.low.toLocaleString()} – $${estimate.high.toLocaleString()}` : "Pending review",
-    );
     data.set("message", contact.notes);
     if (artwork) data.set("file", artwork);
 
@@ -189,14 +156,14 @@ export function BoxConfigurator({ productName, config, id = "configurator" }: Pr
       <Container>
         <div className="text-center">
           <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
-            Interactive Configurator
+            Design Your Box
           </span>
           <h2 className="mt-3 text-3xl text-[var(--color-ink)] sm:text-4xl">
-            Customize Your {productName}
+            Design Your Custom {productName}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-[var(--color-muted)]">
-            Choose your packaging options below and get an instant price estimate with your
-            selections. Send it over and our team confirms the final quote within 24 hours.
+            Choose your packaging options below and send them over. Our team confirms your
+            quote within 24 hours.
           </p>
         </div>
 
@@ -469,16 +436,12 @@ export function BoxConfigurator({ productName, config, id = "configurator" }: Pr
 
               <div className="m-6 rounded-[22px] bg-[linear-gradient(135deg,#0f1b2e,#15243a)] px-5 py-5 text-center text-white">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">
-                  Estimated Price Range
+                  Free Quote
                 </p>
-                <p className="mt-2 font-display text-2xl">
-                  {estimate
-                    ? `$${estimate.low.toLocaleString()} – $${estimate.high.toLocaleString()}`
-                    : "Select material & quantity"}
-                </p>
+                <p className="mt-2 font-display text-2xl">Reply within 24 hours</p>
                 <p className="mt-2 text-xs leading-5 text-white/60">
-                  Indicative only. Final pricing is confirmed after our team reviews your artwork
-                  and specs.
+                  Our team reviews your artwork and specs and confirms the price before anything is
+                  printed.
                 </p>
               </div>
 
