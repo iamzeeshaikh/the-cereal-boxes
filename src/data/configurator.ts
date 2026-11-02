@@ -23,8 +23,8 @@ export const cerealConfiguratorConfig: ConfiguratorConfig = {
   ],
   printing: [
     { id: "none", label: "No Printing", hint: "Plain / unprinted", price: -0.18 },
-    { id: "cmyk", label: "Full Colour CMYK", hint: "Standard 4-colour", price: 0 },
-    { id: "pms", label: "PMS Spot Colours", hint: "Pantone matched", price: 0.28 },
+    { id: "cmyk", label: "Full Color CMYK", hint: "Standard 4-color", price: 0 },
+    { id: "pms", label: "PMS Spot Colors", hint: "Pantone matched", price: 0.28 },
     { id: "inside", label: "Inside Printing", hint: "Interior graphics", price: 0.18 },
     { id: "outside", label: "Outside Printing", hint: "Exterior graphics", price: 0.1 },
     { id: "both", label: "Both Sides", hint: "In & out printed", price: 0.32 },

@@ -27,7 +27,7 @@ export const siteConfig = {
   postalCode: "11204",
   country: "US",
   description:
-    "The Cereal Boxes manufactures premium custom cereal boxes, printed cereal packaging, mini cereal boxes, blank cereal boxes, cereal mylar bags, and retail-ready food packaging for brands across the USA.",
+    "The Cereal Boxes supplies premium custom cereal boxes, printed cereal packaging, mini cereal boxes, blank cereal boxes, cereal mylar bags, and retail-ready food packaging for brands across the USA.",
 };
 
 export const navigation = [
@@ -283,7 +283,7 @@ const allHomepageFaqs = [
       "We offer packaging material options commonly used for dry food applications, including paperboard cartons and related bag-and-box packaging formats for freshness and compliance planning.",
   },
   {
-    question: "Do you manufacture blank cereal boxes and printed cereal boxes?",
+    question: "Can I order both blank cereal boxes and printed cereal boxes?",
     answer:
       "Yes. We support blank, plain, and fully custom printed cereal boxes depending on whether you need unlabeled stock cartons or a complete branded retail package.",
   },
@@ -345,7 +345,7 @@ const allHomepageFaqs = [
   {
     question: "Do you offer blank or plain cereal boxes for private label use?",
     answer:
-      "Yes. We manufacture blank and plain cereal cartons for labeling, over-stickering, warehouse packing, white-label workflows, and early-stage product testing.",
+      "Yes. We supply blank and plain cereal cartons for labeling, over-stickering, warehouse packing, white-label workflows, and early-stage product testing.",
   },
 ];
 
@@ -354,8 +354,8 @@ export const serviceReasons = [
   "Support for low MOQ and bulk ordering",
   "Premium finishes for standout shelf presence",
   "Custom inserts, windows, and promotional pack formats",
-  "Consistent NAP and local business signals for trust",
-  "Built for crawlability, indexation, and long-term SEO scale",
+  "One contact who follows your order from first sketch to delivery",
+  "Flat-packed cartons that store neatly until your filling day",
 ];
 
 export const contactCards = [
@@ -382,5 +382,5 @@ export const contactCards = [
 /* The homepage keeps eight questions about what we make; ordering, artwork,
    shipping and reorder questions live on /faq (src/data/faq-hub.ts) so the two
    pages no longer print the same FAQ set. */
-const HOME_FAQ_KEEP = new Set<string>(["Do you manufacture blank cereal boxes and printed cereal boxes?", "Are food-grade materials available for cereal packaging?", "Are mini cereal boxes available for samples and promotions?", "What finishing options are available for printed cereal boxes?", "Can you support wholesale cereal packaging for repeat orders?", "Do you provide free design support?", "Can you help if I only have an idea and not final artwork?", "Do you offer custom cereal boxes in low minimum quantities?"]);
+const HOME_FAQ_KEEP = new Set<string>(["Can I order both blank cereal boxes and printed cereal boxes?", "Are food-grade materials available for cereal packaging?", "Are mini cereal boxes available for samples and promotions?", "What finishing options are available for printed cereal boxes?", "Can you support wholesale cereal packaging for repeat orders?", "Do you provide free design support?", "Can you help if I only have an idea and not final artwork?", "Do you offer custom cereal boxes in low minimum quantities?"]);
 export const homepageFaqs = allHomepageFaqs.filter((item) => HOME_FAQ_KEEP.has(item.question));

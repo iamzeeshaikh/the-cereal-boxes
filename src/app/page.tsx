@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { LeadForm } from "@/components/forms/lead-form";
+import { BoxConfigurator } from "@/components/sections/box-configurator";
+import { cerealConfiguratorConfig } from "@/data/configurator";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
@@ -107,7 +109,7 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-8 text-[rgba(255,255,255,0.76)] sm:text-lg">
-                The Cereal Boxes manufactures custom cereal boxes, printed cartons, cereal mylar bags, and wholesale-ready packaging built for retail shelves, launches, and nationwide delivery.
+                The Cereal Boxes supplies custom cereal boxes, printed cartons, cereal mylar bags, and wholesale-ready packaging built for retail shelves, launches, and nationwide delivery.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -118,6 +120,13 @@ export default function HomePage() {
                   className="px-6 py-3.5"
                 >
                   Request a Quote
+                </Button>
+                <Button
+                  href="#design-your-cereal-boxes"
+                  variant="ghost"
+                  className="border-white/18 bg-transparent text-white hover:border-white/30 hover:bg-white/8 hover:text-white"
+                >
+                  Design Your Custom Cereal Boxes
                 </Button>
                 <Button
                   href="/contact-us"
@@ -250,6 +259,63 @@ export default function HomePage() {
         </Container>
       </section>
 
+
+      <section className="section-space" id="cereal-box-guide">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted)]">
+              Buying Guide
+            </p>
+            <h2 className="mt-4 text-4xl text-[var(--color-ink)] sm:text-5xl">
+              How to plan a custom cereal box order.
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-6 xl:grid-cols-3">
+            <article className="surface-card p-7 sm:p-8">
+              <h3 className="text-2xl text-[var(--color-ink)]">Blank cereal boxes or fully printed cartons</h3>
+              <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
+                Blank cereal boxes leave the board bare, so you brand them yourself with a label, a stamp or a sleeve. They make sense when one carton has to serve several flavors, when a recipe is still changing, or when you want to test a product in a farmers market before paying for artwork plates.
+              </p>
+              <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
+                Printed cartons carry your design on every panel, including the nutrition side and the top flap. Many brands start with blank stock and move to full print once a flavor sells through. If you are still deciding, read about our{" "}
+                <Link href="/blank-cereal-boxes" className="font-semibold text-[var(--color-accent)] underline underline-offset-4">
+                  unprinted blank cereal boxes in white or kraft
+                </Link>{" "}
+                and compare them with a printed run before you order.
+              </p>
+            </article>
+            <article className="surface-card p-7 sm:p-8">
+              <h3 className="text-2xl text-[var(--color-ink)]">What sets the price of a cereal box</h3>
+              <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
+                Four things move the unit price more than anything else. The size of the carton, the board grade, the number of printed colors and panels, and the finish on top, such as matte, gloss, soft touch or spot UV. Quantity matters too, because setup is shared across every box in the run.
+              </p>
+              <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
+                Printed cereal boxes start from $0.56 per box, and a custom quote usually comes back within 24 hours once we know the size, the fill and the quantity. Brands that reorder the same carton every season can lock in{" "}
+                <Link href="/wholesale-cereal-boxes" className="font-semibold text-[var(--color-accent)] underline underline-offset-4">
+                  wholesale cereal box pricing for repeat runs
+                </Link>{" "}
+                instead of quoting each order from scratch.
+              </p>
+            </article>
+            <article className="surface-card p-7 sm:p-8">
+              <h3 className="text-2xl text-[var(--color-ink)]">Choosing the size, board and inner bag</h3>
+              <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
+                Start from the fill weight, not from a box you saw in a store. Granola, puffed rice and flakes take up very different volumes per ounce, so a 12 ounce pack of one can need a carton an inch taller than another. Send us a sample weight and we will suggest a size that fills well without slack.
+              </p>
+              <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
+                Most cereal goes into an inner bag inside a paperboard carton, so the board does not touch the food. Kraft board reads natural and earthy, while white board makes bright colors pop. Our guide to{" "}
+                <Link href="/blog/cereal-box-dimensions-guide" className="font-semibold text-[var(--color-accent)] underline underline-offset-4">
+                  cereal box dimensions and side panels
+                </Link>{" "}
+                lists common sizes for a quick start.
+              </p>
+            </article>
+          </div>
+        </Container>
+      </section>
+
+      <BoxConfigurator productName="Cereal Boxes" config={cerealConfiguratorConfig} id="design-your-cereal-boxes" />
+
       <section className="section-space bg-[linear-gradient(180deg,rgba(247,239,216,0.42),rgba(255,255,255,0.7))]">
         <Container>
           <div className="max-w-3xl">
@@ -353,9 +419,9 @@ export default function HomePage() {
         <Container className="grid gap-8 xl:grid-cols-[1fr_0.95fr]">
           <div className="surface-card p-7 sm:p-9">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted)]">
-              Conversion-Focused Trust
+              Working With Us
             </p>
-            <h2 className="mt-4 text-4xl text-[var(--color-ink)]">Built to rank, built to convert, built to scale.</h2>
+            <h2 className="mt-4 text-4xl text-[var(--color-ink)]">What every cereal box order comes with.</h2>
             <div className="mt-6 grid gap-3">
               {serviceReasons.map((item) => (
                 <div key={item} className="rounded-[20px] border border-[rgba(21,36,58,0.08)] bg-white px-4 py-4 text-sm leading-7 text-[var(--color-ink)]">

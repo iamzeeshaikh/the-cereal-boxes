@@ -28,19 +28,29 @@ type FormPayload = Record<string, string>;
 
 export function getFormSubject(formType: FormType, payload: FormPayload) {
   const company = payload.company?.trim();
-  const product = payload.productInterestedIn?.trim() || payload.productType?.trim();
+  const product = payload.productInterestedIn?.trim() || payload.productType?.trim() || payload.product?.trim();
+
+  // The domain is always in the subject: the ZeeOps Gmail intake places a
+  // lead by its site, and a subject without one was never matched (the same
+  // gap that cost cardboardcups.com its leads until 2026-09-30).
+  const site = ` — ${siteConfig.domain}`;
 
   if (formType === "quote") {
     return company
-      ? `Quote Request from ${company}`
-      : `Quote Request${product ? ` for ${product}` : ""}`;
+      ? `Quote Request from ${company}${product ? ` for ${product}` : ""}${site}`
+      : `Quote Request${product ? ` for ${product}` : ""}${site}`;
   }
 
   if (formType === "lead") {
-    return company ? `New Packaging Lead from ${company}` : "New Packaging Lead";
+    return company ? `New Packaging Lead from ${company}${site}` : `New Packaging Lead${site}`;
   }
 
-  return company ? `Contact Inquiry from ${company}` : "Contact Inquiry";
+  return company ? `Contact Inquiry from ${company}${site}` : `Contact Inquiry${site}`;
+}
+
+function sourceLine(payload: FormPayload) {
+  const page = payload.pageUrl?.trim();
+  return page && /^https?:\/\//.test(page) ? page : `https://${siteConfig.domain}/`;
 }
 
 export function buildFormEmailHtml(formType: FormType, payload: FormPayload) {
@@ -75,6 +85,9 @@ export function buildFormEmailHtml(formType: FormType, payload: FormPayload) {
           <p style="margin:14px 0 0;font-size:15px;line-height:1.8;color:#5F6878;">
             A new website form submission has been received at ${siteConfig.domain}.
           </p>
+          <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:#5F6878;">
+            Website: https://${siteConfig.domain}/<br />Submitted from: ${escapeHtml(sourceLine(payload))}
+          </p>
         </div>
         <table style="width:100%;border-collapse:collapse;">
           <tbody>${rows}</tbody>
@@ -96,7 +109,7 @@ export function buildFormEmailText(formType: FormType, payload: FormPayload) {
     .map(([key, value]) => `${formatLabel(key)}: ${value}`)
     .join("\n");
 
-  return `${titleMap[formType]}\n\n${fields}`;
+  return `${titleMap[formType]}\n\nWebsite: https://${siteConfig.domain}/\nSubmitted from: ${sourceLine(payload)}\n\n${fields}`;
 }
 
 function formatLabel(value: string) {
