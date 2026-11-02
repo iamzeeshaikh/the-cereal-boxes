@@ -10,9 +10,10 @@ export const CART_KEY = "tcb-cart";
  * Online order box on every product page. The price comes from src/lib/order.ts, the
  * same constant the Product Offer JSON-LD and the Merchant feed read, so the page, the
  * listing and the order can never disagree. "Add to order" keeps the line in
- * localStorage and opens /checkout.
+ * localStorage and opens /checkout. Owner 2026-11-02: show only the per-box starting
+ * price, never a pack total.
  */
-export function OrderBox({ slug, name }: { slug: string; name: string }) {
+export function OrderBox({ slug }: { slug: string; name: string }) {
   const [packs, setPacks] = useState(1);
 
   function add(event: React.FormEvent) {
@@ -40,9 +41,8 @@ export function OrderBox({ slug, name }: { slug: string; name: string }) {
       className="mt-5 max-w-xl rounded-[20px] border border-[rgba(21,36,58,0.08)] bg-[var(--color-shell)] px-5 py-5"
     >
       <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-muted)]">Order online</p>
-      <p className="mt-2 flex flex-wrap items-baseline gap-2">
-        <span className="text-3xl font-semibold text-[var(--color-ink)]">{money(PACK_PRICE)}</span>
-        <span className="text-sm text-[var(--color-muted)]">for {PACK_QTY} {name.toLowerCase()}</span>
+      <p className="mt-2 text-lg font-bold text-[var(--color-ink)]">
+        Starting from <strong className="text-3xl font-bold">{money(PACK_PRICE / PACK_QTY)}</strong> per box
       </p>
       <p className="mt-1 text-sm font-semibold text-[#1d7a3a]">{SHIP_LINE}</p>
       <div className="mt-4 flex flex-wrap items-end gap-4">
@@ -60,9 +60,6 @@ export function OrderBox({ slug, name }: { slug: string; name: string }) {
             ))}
           </select>
         </label>
-        <p className="pb-2 text-sm text-[var(--color-muted)]">
-          Total <strong className="text-lg text-[var(--color-ink)]">{money(packs * PACK_PRICE)}</strong>
-        </p>
       </div>
       <button
         type="submit"
