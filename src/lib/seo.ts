@@ -185,6 +185,35 @@ export function buildFaqSchema(faqs: Array<{ question: string; answer: string }>
   };
 }
 
+export function buildArticleSchema(input: {
+  title: string;
+  description: string;
+  path: string;
+  image: string;
+  publishedAt: string;
+}) {
+  const url = canonicalUrl(input.path);
+  const publisher = {
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.siteUrl,
+    logo: { "@type": "ImageObject", url: `${siteConfig.siteUrl}/og-default.jpg` },
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: input.title,
+    description: input.description,
+    image: [new URL(input.image, siteConfig.siteUrl).toString()],
+    datePublished: input.publishedAt,
+    dateModified: input.publishedAt,
+    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.siteUrl },
+    publisher,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+  };
+}
+
 export const PRODUCT_PRICE_CURRENCY = CURRENCY;
 
 /**

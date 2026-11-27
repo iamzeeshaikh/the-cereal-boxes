@@ -1,0 +1,169 @@
+[
+  {
+    "slug": "cereal-box-net-weight-labeling",
+    "title": "Cereal Box Net Weight: How to Label Net Quantity",
+    "metaTitle": "Cereal Box Net Weight: Placement, Type Size and Units",
+    "metaDescription": "How to state net weight on a cereal box: where the statement goes, the minimum type size for your front panel, ounces and grams, and fill accuracy rules.",
+    "excerpt": "The net weight line is the smallest required item on the front of a cereal box and the easiest to get wrong. Here is where it goes, how big it must be and what the number commits you to.",
+    "image": "/images/cereal/wholesale-cereal-boxes.jpg",
+    "imageAlt": "Tan cereal box printed with a Net Wt 12 oz line in the lower corner, next to a bowl of granola",
+    "category": "Compliance",
+    "publishedAt": "2026-11-27",
+    "readTime": "8 min read",
+    "intro": "Your box size is settled and the artwork is nearly done, and then someone asks what the net weight line should say, how big it has to be and where it sits. Get it wrong and you face a reprint, a rejected retailer submission or a carton that promises more cereal than the filler delivers.\n\nThis post covers what net weight means on a cereal box, where FDA labeling rules place the statement, the minimum type size for your front panel, how to write ounces and grams, and what the printed number commits you to on the filling line.",
+    "sections": [
+      {
+        "title": "What Net Weight Means on a Cereal Box",
+        "paragraphs": [
+          "Net weight is the weight of the cereal alone. The inner bag, the carton and any scoop, toy or coupon insert are packaging, known as tare, and none of it counts. If your filled and sealed box weighs 14.1 oz on a scale and the empty bag and carton together weigh 2.1 oz, the net weight is 12 oz.",
+          "Cereal is declared by weight because it is a solid food, and because volume would be a terrible measure for it. Flakes break, clusters nest together and the whole fill drops inside the bag during shipping. The weight stays the same through all of that, which is why so many boxes carry a line saying the product is sold by weight, not volume, and that contents may settle.",
+          "The practical consequence is that weight and box size are only loosely related. Twelve ounces of puffed rice needs far more room than twelve ounces of granola, so decide the net weight first and let the carton follow. The page on [sizing a 12 oz cereal box](/12-oz-cereal-box) shows how density changes the dimensions at one fixed weight."
+        ]
+      },
+      {
+        "title": "Where the Net Weight Statement Goes on the Box",
+        "paragraphs": [
+          "FDA labeling rules require the net quantity of contents on the principal display panel, which on a cereal carton is the front face. The statement sits in the bottom 30 percent of that panel, in lines generally parallel to the base of the box. On an 11 inch tall front, that means the lowest 3.3 inches.",
+          "It also has to stand apart as its own item. The regulation, 21 CFR 101.7, asks for clear space above and below the statement at least equal to the height of its lettering, and space to the left and right at least equal to twice the width of the letter N in the same type. A net weight line tucked against a flavor burst or run into a claim banner fails that test even when the type is big enough.",
+          "One more placement point catches designers out. If your back panel is built as a second selling face that a store could turn outward, it is treated as an alternate principal display panel and needs the net weight repeated. The FDA collects these requirements in its [Food Labeling Guide](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-food-labeling-guide), and the post on [what goes on each cereal box panel](/blog/cereal-box-dimensions-guide) maps where the other required items usually sit."
+        ]
+      },
+      {
+        "title": "Minimum Type Size by Front Panel Area",
+        "paragraphs": [
+          "The minimum height of the net weight lettering depends on the area of the principal display panel. For a rectangular carton that area is the height times the width of the front face. It is the whole face, not just the part your artwork fills.",
+          "Height is measured on the capital letters when the statement is set in all capitals. If you set it in upper and lower case, the lower case letter o is what has to meet the minimum, so mixed-case statements need a larger point size to comply. Letters also cannot be more than three times as tall as they are wide, which rules out heavily condensed typefaces.",
+          "Watch the 100 square inch line. A 7.75 by 11 inch front is about 85 square inches and needs 3/16 inch type, while a 9.5 by 12.5 inch family box is about 119 square inches and jumps to 1/4 inch. You can check your own panel against the [cereal box size chart](/cereal-box-dimensions) before the layout is locked. The five tiers are below, each with a cereal example."
+        ],
+        "table": {
+          "head": ["Front panel area", "Minimum type height", "Cereal example"],
+          "rows": [
+            ["5 sq in or less", "1/16 inch (about 1.6 mm)", "Tiny favor or sample box, 2 x 2.5 in"],
+            ["More than 5, up to 25 sq in", "1/8 inch (about 3.2 mm)", "Single-serve mini box, 2.75 x 4 in"],
+            ["More than 25, up to 100 sq in", "3/16 inch (about 4.8 mm)", "Regular retail box, 7.75 x 11 in"],
+            ["More than 100, up to 400 sq in", "1/4 inch (about 6.4 mm)", "Family or club box, 9.5 x 12.5 in"],
+            ["More than 400 sq in", "1/2 inch (about 12.7 mm)", "Oversized display or novelty carton"]
+          ]
+        }
+      },
+      {
+        "title": "How to Write the Statement in Ounces, Pounds and Grams",
+        "paragraphs": [
+          "A US food label declares net weight in both US customary and metric units. For a box under one pound, that is ounces followed by grams: Net Wt 12 oz (340 g). One ounce is 28.35 grams, so multiply your exact ounce figure by 28.35 and round to a whole gram. Round down when the result sits near the half, because the metric figure is a promise too and should not overstate the fill.",
+          "From one pound up to four pounds, the regulation text calls for ounces followed by the equivalent in pounds and ounces in parentheses, and its own example is Net Wt. 24 oz (1 lb 8 oz). That is why family size cereal boxes carry three figures, such as Net Wt 18 oz (1 lb 2 oz) 510 g.",
+          "The wording is fixed more tightly than most designers expect."
+        ],
+        "bullets": [
+          "Use the words Net Weight or the abbreviation Net Wt, not Contents or Weight alone.",
+          "Abbreviate units as oz, lb and g; periods and plural forms are optional, so pick one style and keep it on every SKU.",
+          "Decimals such as 10.8 oz are fine, and if you use a fraction each numeral in it must be at least half the minimum type height.",
+          "Never attach a size word to the unit, as in a full 12 oz, because terms that exaggerate the amount are prohibited.",
+          "Print the statement in bold type that contrasts clearly with the background behind it."
+        ]
+      },
+      {
+        "title": "Mini Boxes, Variety Packs and Sample Sizes",
+        "paragraphs": [
+          "Small formats follow the same rule with less room to work in. A single-serve box with a front face of roughly 11 square inches needs 1/8 inch type. On a 4 inch tall front the bottom 30 percent is a strip only 1.2 inches high, and the net weight line needs its clear space inside that strip, so budget for it before the mascot and the flavor name take everything.",
+          "The only relief is for panels of 5 square inches or less, which are exempt from the bottom 30 percent placement and can use 1/16 inch type. Few cereal cartons are that small. A box 2 inches wide and 2.5 inches tall sits exactly on the limit.",
+          "Variety packs need two levels of labeling. Each inner box carries its own net weight, and the outer sleeve or tray declares the number of units, the weight of each and the total, along the lines of 10 boxes, 1.2 oz each, Net Wt 12 oz (340 g). If you are planning [single-serve mini cereal boxes](/mini-cereal-boxes) for hotels, schools or sampling, write the statement for both levels before artwork starts."
+        ]
+      },
+      {
+        "title": "What the Printed Number Commits You To at Filling",
+        "paragraphs": [
+          "The printed net weight is a legal claim that weights and measures inspectors can test, at the packing site or by pulling boxes from a store shelf. The test procedure used across the US is NIST Handbook 133, and it applies two requirements at once. The average net contents of the boxes in a lot must at least equal the labeled weight, and no individual box may be short by more than a maximum allowable variation set for that labeled weight.",
+          "A sample that misses either requirement fails. So you cannot aim the filler exactly at 12 oz, because normal machine variation would leave roughly half the boxes under and pull the average down with them. Packers set a target slightly above the label weight, and how far above depends on how consistent the filler is. A scale dropping clusters and dried fruit swings more than one filling uniform O shapes, so it needs a bigger cushion.",
+          "Cereal also trades moisture with the air. The FDA rule recognizes reasonable variations caused by moisture loss or gain during normal distribution, but that is not permission to pack light. If you use a co-packer, ask what target weight and checkweigher limits they run for your product, and ask before you print, since a number the line cannot hold has to change on the artwork. NIST explains both tests in its [net contents FAQ for packaged goods](https://www.nist.gov/pml/owm/faqs/net-contents-packaged-goods-faqs)."
+        ]
+      },
+      {
+        "title": "Net Weight, Settling and Empty Space in the Box",
+        "paragraphs": [
+          "A correct net weight does not protect you from a box that looks half empty. FDA rules treat a container as misleading if it holds nonfunctional slack-fill, meaning empty space with no accepted reason to be there.",
+          "Cereal has several accepted reasons. Space needed to protect the contents, space the filling and sealing machinery requires, and unavoidable settling during shipping and handling all count as functional. Headroom added only to make the carton look bigger on the shelf does not, and a genuine settling allowance does not excuse extra space added for looks.",
+          "The fix is to measure. Fill several bags at production weight, tap or vibrate them to mimic transit, and record the settled height. Size the carton to the bag at that height plus the seal area, not to the height you wish the box had. The bag matters as much as the board here, because gusset width and seal length decide how the fill sits, so specify [inner cereal bags and liners](/cereal-mylar-bags) alongside the carton."
+        ]
+      },
+      {
+        "title": "Common Net Weight Mistakes on Cereal Artwork",
+        "paragraphs": [
+          "Most net weight errors are found on the proof by someone outside the design team, or not found at all. None of them is expensive to fix in a PDF. All of them are expensive to fix on printed cartons.",
+          "These are the ones that come up again and again."
+        ],
+        "bullets": [
+          "The statement floats in the middle of the front panel instead of the bottom 30 percent.",
+          "Mixed-case type was sized by its capitals, leaving the lower case o under the minimum height.",
+          "The box grew past 100 square inches of front panel and the type stayed at 3/16 inch.",
+          "Grams are missing, or were converted from a rounded ounce figure and overstate the fill.",
+          "A recipe change altered the density, the fill weight dropped to fit the box, and the old number stayed on the artwork.",
+          "The weight on the carton does not match the shipping case or the item data sent to the retailer.",
+          "Pale type on a pale background fails the contrast requirement even at the right size."
+        ]
+      },
+      {
+        "title": "Check the Statement Before You Approve the Proof",
+        "paragraphs": [
+          "Run this check on the flat dieline proof printed at 100 percent scale, with a ruler in hand. It takes ten minutes.",
+          "Treat it as general packaging guidance and have a food labeling specialist sign off on the final label. Once the weight and box size are settled, you can [request a custom quote](/request-a-quote) with the net weight, the cereal type and your front panel dimensions, and the carton can be sized around them."
+        ],
+        "steps": [
+          "Confirm the net weight with whoever fills the product, including the target weight the line will run.",
+          "Multiply the front panel height by its width and find the minimum type height for that area.",
+          "Measure the printed lettering, using the lower case o if the statement is in mixed case.",
+          "Mark the bottom 30 percent of the front panel and confirm the whole statement sits inside it, parallel to the base.",
+          "Check the clear space: one letter height above and below, two N widths to the left and right.",
+          "Recalculate the grams from the exact ounce figure and compare the result with the proof.",
+          "Compare the number with the Nutrition Facts servings, the shipping case and your retailer item data so every one of them agrees."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "How many ounces are in a box of cereal?",
+        "answer": "There is no standard weight. Regular retail boxes commonly fall somewhere between about 9 and 20 ounces, and single-serve boxes hold around 1 ounce. The figure depends on how dense the cereal is and what size and price point the brand is aiming for, so two boxes of the same height can differ by several ounces."
+      },
+      {
+        "question": "Does the net weight on a cereal box include the bag?",
+        "answer": "No. Net weight covers the cereal only. The inner bag, the carton and anything else packed inside, such as a toy or scoop, are tare and are subtracted before the number is declared."
+      },
+      {
+        "question": "Can I put the net weight on the side panel instead of the front?",
+        "answer": "No. The declaration has to appear on the principal display panel, which is the front of a cereal box. You can repeat it elsewhere if you like, but a side panel statement does not replace the one on the front."
+      },
+      {
+        "question": "Do I have to show grams as well as ounces?",
+        "answer": "Yes. Federal packaging law has called for metric units alongside US customary units on consumer packages since a 1992 amendment. On a cereal box that normally means ounces first and grams in parentheses, such as Net Wt 10.8 oz (306 g)."
+      },
+      {
+        "question": "Is the contents may settle line required on a cereal box?",
+        "answer": "No, it is a voluntary explanation that brands add because shoppers open a box and see headroom. It is honest and useful, but it does not change the net weight rules and it does not make excess empty space acceptable."
+      },
+      {
+        "question": "Who checks whether a cereal box really holds its stated weight?",
+        "answer": "State and local weights and measures officials do most of the routine checking, using the sampling procedure in NIST Handbook 133. They can test at a packing plant, a warehouse or a retail store. A lot that fails can be ordered off sale until it is corrected or relabeled."
+      },
+      {
+        "question": "What is the difference between net weight, gross weight and target weight?",
+        "answer": "Net weight is the cereal alone and is the figure on the label. Gross weight is the cereal plus the bag and carton. Target weight is the slightly higher setting the filling line aims for so that the lot average stays at or above the label claim."
+      },
+      {
+        "question": "How should servings per container line up with net weight?",
+        "answer": "Serving size in grams multiplied by servings per container should come out close to the net weight in grams. A 340 g box with a 34 g serving shows about 10 servings. If the two numbers disagree by a wide margin, one of them is out of date, usually after a recipe or fill change."
+      },
+      {
+        "question": "Can I fix a wrong net weight with a sticker instead of reprinting?",
+        "answer": "A correction label is generally acceptable as long as the finished label is accurate, the sticker stays on, and it meets the same placement, type size and contrast rules as a printed statement. Check with your retailer first, because some buyers will not accept stickered cartons."
+      },
+      {
+        "question": "Should every flavor in a line carry the same net weight?",
+        "answer": "It does not have to. Many lines keep one carton size for a tidy shelf block and let the weight vary by flavor, because a dense granola and a light flake fill the same box at different weights. What matters is that each flavor's artwork carries its own correct number."
+      },
+      {
+        "question": "How is net weight written on a cereal box of four pounds or more?",
+        "answer": "At four pounds and above the declaration is stated in pounds, with any remainder given in ounces or as a decimal fraction of a pound, followed by the metric equivalent. Bulk and food service cartons are the usual cereal examples. Below four pounds, ounces come first."
+      }
+    ],
+    "relatedSlugs": ["12-oz-cereal-box", "cereal-box-dimensions", "mini-cereal-boxes"]
+  }
+]

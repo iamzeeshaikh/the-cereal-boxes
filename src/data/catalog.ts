@@ -1,5 +1,6 @@
 import pageRewrites from "./rewrites/pages.json";
 import blogRewrites from "./rewrites/blogs.json";
+import addedPosts from "./posts/posts.json";
 
 export type FAQ = {
   question: string;
@@ -46,6 +47,10 @@ export type BlogPost = {
     title: string;
     paragraphs: string[];
     bullets?: string[];
+    /** Numbered sequence, rendered as an ordered list after the paragraphs. */
+    steps?: string[];
+    /** Comparison table, rendered after the lists. */
+    table?: { head: string[]; rows: string[][] };
   }>;
   faq: FAQ[];
   relatedSlugs: string[];
@@ -2128,10 +2133,23 @@ export const contentPages: ContentPage[] = baseContentPages.map((page) => ({
   ...((pageRewrites as Record<string, Partial<ContentPage>>)[page.slug] ?? {}),
 }));
 
-export const blogPosts: BlogPost[] = baseBlogPosts.map((post) => ({
-  ...post,
-  ...((blogRewrites as Record<string, Partial<BlogPost>>)[post.slug] ?? {}),
-}));
+/*
+ * Posts added after the original ten are complete BlogPost objects in
+ * posts/posts.json. They are listed newest first, ahead of the originals, so
+ * the blog index, the homepage strip, the sitemap, the HTML sitemap and
+ * llms.txt all pick a new post up without another edit.
+ */
+const newerPosts = [...(addedPosts as unknown as BlogPost[])].sort((a, b) =>
+  b.publishedAt.localeCompare(a.publishedAt),
+);
+
+export const blogPosts: BlogPost[] = [
+  ...newerPosts,
+  ...baseBlogPosts.map((post) => ({
+    ...post,
+    ...((blogRewrites as Record<string, Partial<BlogPost>>)[post.slug] ?? {}),
+  })),
+];
 
 export const noindexSlugs = new Set<string>([]);
 

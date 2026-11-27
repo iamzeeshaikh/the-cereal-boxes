@@ -9,15 +9,29 @@ import { Container } from "@/components/ui/container";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { PageHero } from "@/components/ui/page-hero";
 import { blogPosts, getBlogPostBySlug, getContentPageBySlug } from "@/data/catalog";
-import { buildBreadcrumbSchema, buildFaqSchema, createMetadata } from "@/lib/seo";
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, createMetadata } from "@/lib/seo";
 
-// Render inline [anchor](/path) markdown links in body copy as internal links.
+// Render inline [anchor](/path) markdown links in body copy as internal links;
+// an [anchor](https://...) link opens the outside source in a new tab.
 function renderRichText(text: string) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, index) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!match) return part;
     const [, label, href] = match;
+    if (/^https?:\/\//.test(href)) {
+      return (
+        <a
+          key={index}
+          href={href}
+          target="_blank"
+          rel="noopener"
+          className="font-semibold text-[var(--color-accent)] underline underline-offset-2"
+        >
+          {label}
+        </a>
+      );
+    }
     return (
       <Link
         key={index}
@@ -72,6 +86,13 @@ export default async function BlogPostPage({
     { name: "Blog", path: "/blog" },
     { name: post.title, path: `/blog/${post.slug}` },
   ]);
+  const articleSchema = buildArticleSchema({
+    title: post.title,
+    description: post.metaDescription,
+    path: `/blog/${post.slug}`,
+    image: post.image,
+    publishedAt: post.publishedAt,
+  });
 
   return (
     <>
@@ -95,8 +116,13 @@ export default async function BlogPostPage({
                 <span className="chip">{post.category}</span>
                 <span className="chip">{post.readTime}</span>
               </div>
-              <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">{post.intro}</p>
+              {post.intro.split(/\n{2,}/).map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-base leading-8 text-[var(--color-muted)]">{paragraph}</p>
+              ))}
             </div>
+            {/* post-body wraps only the article sections and the FAQ; "contents"
+                keeps the cards as direct items of the column grid. */}
+            <div className="post-body contents">
             {post.sections.map((section) => (
               <div key={section.title} className="surface-card p-7 sm:p-9">
                 <h2 className="text-4xl text-[var(--color-ink)]">{section.title}</h2>
@@ -119,6 +145,35 @@ export default async function BlogPostPage({
                     ))}
                   </ul>
                 ) : null}
+                {section.steps?.length ? (
+                  <ol className="mt-6 list-decimal space-y-3 pl-6 text-base leading-8 text-[var(--color-muted)] marker:font-semibold marker:text-[var(--color-accent)]">
+                    {section.steps.map((step) => (
+                      <li key={step} className="pl-1">{renderRichText(step)}</li>
+                    ))}
+                  </ol>
+                ) : null}
+                {section.table ? (
+                  <div className="mt-6 overflow-x-auto rounded-[20px] border border-[rgba(21,36,58,0.08)]">
+                    <table className="w-full min-w-[520px] border-collapse text-left text-sm leading-6">
+                      <thead className="bg-[var(--color-shell)] text-[var(--color-ink)]">
+                        <tr>
+                          {section.table.head.map((cell) => (
+                            <th key={cell} scope="col" className="px-4 py-3 font-semibold">{cell}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row, rowIndex) => (
+                          <tr key={rowIndex} className="border-t border-[rgba(21,36,58,0.08)]">
+                            {row.map((cell, cellIndex) => (
+                              <td key={cellIndex} className="px-4 py-3 align-top text-[var(--color-muted)]">{renderRichText(cell)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
               </div>
             ))}
             <div className="surface-card p-7 sm:p-9">
@@ -131,6 +186,7 @@ export default async function BlogPostPage({
               <div className="mt-6">
               <FAQAccordion items={postFaqs} />
               </div>
+            </div>
             </div>
           </div>
 
@@ -179,6 +235,7 @@ export default async function BlogPostPage({
           </div>
         </Container>
       </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     </>
