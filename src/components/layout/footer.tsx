@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, PhoneCall } from "lucide-react";
+import { Mail, MapPin, PhoneCall, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -116,6 +116,15 @@ export function Footer() {
                 <MapPin className="mt-1 size-4 shrink-0 text-[var(--color-gold-strong)]" />
                 <span>{siteConfig.address}</span>
               </p>
+              <a
+                href="https://www.trustpilot.com/review/thecerealboxes.com"
+                target="_blank"
+                rel="noopener"
+                className="flex gap-3 transition hover:text-[var(--color-gold-strong)]"
+              >
+                <Star className="mt-1 size-4 shrink-0 text-[var(--color-gold-strong)]" />
+                <span>Review us on Trustpilot</span>
+              </a>
             </div>
           </div>
         </div>
