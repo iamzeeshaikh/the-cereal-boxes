@@ -395,14 +395,14 @@ export const CEREAL_LINK_POOL = [
   "blank-cereal-boxes", "standard-cereal-packaging",
 ];
 export const CEREAL_ANCHORS: Record<string, string[]> = {
-  "custom-printed-cereal-boxes": ["custom printed cereal boxes", "full-colour printed boxes", "branded cereal boxes"],
+  "custom-printed-cereal-boxes": ["custom printed cereal boxes", "full-color printed boxes", "branded cereal boxes"],
   "custom-breakfast-cereal-boxes": ["custom breakfast cereal boxes", "breakfast cereal packaging"],
   "mini-cereal-boxes": ["mini cereal boxes", "single-serve mini boxes", "sample-size cereal boxes"],
   "small-cereal-boxes": ["small cereal boxes", "compact cereal boxes"],
   "wholesale-cereal-boxes": ["wholesale cereal boxes", "bulk cereal boxes"],
   "cardboard-cereal-box": ["cardboard cereal boxes", "recyclable cardboard boxes"],
-  "personalized-cereal-boxes": ["personalized cereal boxes", "custom personalised boxes"],
-  "custom-colorful-cereal-boxes": ["colorful cereal boxes", "bold colour cereal boxes"],
+  "personalized-cereal-boxes": ["personalized cereal boxes", "custom personalized boxes"],
+  "custom-colorful-cereal-boxes": ["colorful cereal boxes", "bold color cereal boxes"],
   "12-oz-cereal-box": ["12 oz cereal boxes", "standard 12 oz boxes"],
   "gable-cereal-box": ["gable cereal boxes", "gable-top cereal boxes"],
   "limited-edition-cereal-boxes": ["limited-edition cereal boxes", "limited-run cereal boxes"],

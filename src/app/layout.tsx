@@ -5,6 +5,7 @@ import Script from "next/script";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { buildNavMenus } from "@/data/menu";
 import {
   buildLocalBusinessSchema,
   buildOrganizationSchema,
@@ -71,7 +72,7 @@ export default function RootLayout({
           src="https://chat.zeeops.dev/widget.js?siteId=thecerealboxes"
         />
         <AnnouncementBar />
-        <Header />
+        <Header menus={buildNavMenus()} />
         <main>{children}</main>
         <Footer />
 

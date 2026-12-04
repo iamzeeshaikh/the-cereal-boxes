@@ -75,6 +75,13 @@ export default async function BlogPostPage({
   const post = getBlogPostBySlug(slug);
   if (!post) notFound();
 
+  // Each post lists the next four posts in catalog order (wrapping round), so
+  // every guide is linked from four other guides instead of only the blog index.
+  const postIndex = blogPosts.findIndex((item) => item.slug === post.slug);
+  const morePosts = [1, 2, 3, 4]
+    .map((offset) => blogPosts[(postIndex + offset) % blogPosts.length])
+    .filter((item) => item && item.slug !== post.slug);
+
   const relatedPages = post.relatedSlugs
     .map((relatedSlug) => getContentPageBySlug(relatedSlug))
     .filter((page): page is NonNullable<typeof page> => Boolean(page));
@@ -211,6 +218,18 @@ export default async function BlogPostPage({
                 {relatedPages.map((page) => (
                   <Link key={page.slug} href={`/${page.slug}/`} className="rounded-[20px] bg-[var(--color-shell)] px-4 py-4 text-sm font-semibold text-[var(--color-ink)]">
                     {page.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="surface-card p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted)]">
+                More Cereal Packaging Guides
+              </p>
+              <div className="mt-4 grid gap-3">
+                {morePosts.map((item) => (
+                  <Link key={item.slug} href={`/blog/${item.slug}`} className="rounded-[20px] bg-[var(--color-shell)] px-4 py-4 text-sm font-semibold text-[var(--color-ink)]">
+                    {item.title}
                   </Link>
                 ))}
               </div>

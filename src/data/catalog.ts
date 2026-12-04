@@ -1167,7 +1167,7 @@ const baseContentPages: ContentPage[] = [
       { label: "Cluster", value: "Theme and inspiration pages" },
     ],
     faq: productFaqs.printing,
-    relatedSlugs: ["halloween-cereal-boxes", "70s-cereal-boxes", "80s-cereal-boxes", "90s-cereal-boxes"],
+    relatedSlugs: ["halloween-cereal-boxes", "70s-cereal-boxes", "80s-cereal-boxes", "90s-cereal-boxes", "eclipse-cereal-boxes", "funny-cereal-boxes"],
   },
   {
     slug: "halloween-cereal-boxes",
@@ -1218,7 +1218,7 @@ const baseContentPages: ContentPage[] = [
       { label: "Internal Links", value: "Limited edition and theme inspiration cluster" },
     ],
     faq: productFaqs.printing,
-    relatedSlugs: ["limited-edition-cereal-boxes", "gable-cereal-box", "funny-cereal-boxes"],
+    relatedSlugs: ["limited-edition-cereal-boxes", "gable-cereal-box", "funny-cereal-boxes", "eclipse-cereal-boxes"],
   },
   {
     slug: "cereal-mylar-bags",
@@ -1428,7 +1428,7 @@ const baseContentPages: ContentPage[] = [
       { label: "Commercial Role", value: "Improve topical depth and CRO" },
     ],
     faq: productFaqs.printing,
-    relatedSlugs: ["custom-printed-cereal-boxes", "materials-finishes", "request-a-quote"],
+    relatedSlugs: ["custom-printed-cereal-boxes", "materials-finishes", "industries-uses"],
   },
   {
     slug: "materials-finishes",
@@ -1479,7 +1479,7 @@ const baseContentPages: ContentPage[] = [
       { label: "CRO Value", value: "Helps serious buyers move toward a quote" },
     ],
     faq: productFaqs.food,
-    relatedSlugs: ["cardboard-cereal-box", "customization-printing-options", "custom-printed-cereal-boxes"],
+    relatedSlugs: ["cardboard-cereal-box", "customization-printing-options", "custom-printed-cereal-boxes", "industries-uses"],
   },
   {
     slug: "industries-uses",

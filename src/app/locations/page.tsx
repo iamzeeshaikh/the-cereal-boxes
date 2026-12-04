@@ -57,12 +57,25 @@ export default function LocationsHubPage() {
           <h2 className="mt-2 text-2xl font-bold text-[var(--color-ink)]">Custom Cereal Boxes by State</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {locationStates.map((s) => (
-              <Link key={s.slug} href={`/locations/${s.slug}`} className="rounded-2xl border border-[var(--color-border)] bg-white p-6 transition-shadow hover:shadow-lg">
-                <h3 className="text-lg font-bold text-[var(--color-ink)]">{s.name} ({s.abbr})</h3>
-                <p className="mt-1 text-sm text-[var(--color-muted)]">{s.stat}. Serving {s.cities.map((c) => c.name).join(", ")}.</p>
+              <div key={s.slug} className="rounded-2xl border border-[var(--color-border)] bg-white p-6 transition-shadow hover:shadow-lg">
+                <h3 className="text-lg font-bold text-[var(--color-ink)]">
+                  <Link href={`/locations/${s.slug}`} className="hover:text-[var(--color-accent)]">{s.name} ({s.abbr})</Link>
+                </h3>
+                <p className="mt-1 text-sm text-[var(--color-muted)]">{s.stat}.</p>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">{s.intro}</p>
-                <span className="mt-2 inline-block text-sm font-semibold text-[var(--color-accent)]">Cereal boxes in {s.name} →</span>
-              </Link>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {s.cities.map((c) => (
+                    <li key={c.slug}>
+                      <Link
+                        href={`/locations/${s.slug}/${c.slug}`}
+                        className="inline-block rounded-full border border-[var(--color-border)] px-3 py-1 text-sm font-semibold text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                      >
+                        {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </Container>

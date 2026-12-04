@@ -14,6 +14,7 @@ import { ProductGallery } from "@/components/ui/product-gallery";
 import type { ContentPage } from "@/data/catalog";
 import { buildExpandedFaqs } from "@/data/catalog";
 import { OrderBox } from "@/components/order/order-box";
+import type { MenuGroup } from "@/data/menu";
 import { buildGallery } from "@/lib/gallery";
 
 const trustPoints = ["Low MOQ", "Free Design Support", "Fast Turnaround"];
@@ -44,9 +45,11 @@ function renderBody(body: string) {
 export function ContentPageView({
   page,
   relatedPages,
+  catalogGroups,
 }: {
   page: ContentPage;
   relatedPages: ContentPage[];
+  catalogGroups?: MenuGroup[];
 }) {
   const expandedFaqs = buildExpandedFaqs(page);
   const specRows = buildSpecRows(page);
@@ -274,6 +277,46 @@ export function ContentPageView({
                 <FAQAccordion items={expandedFaqs} />
               </div>
             </div>
+
+            {catalogGroups?.length ? (
+              <div className="surface-card p-7 sm:p-9">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted)]">
+                  Full Range
+                </p>
+                <h2 className="mt-3 text-3xl text-[var(--color-ink)] sm:text-4xl">
+                  Every cereal box style we make, by size, theme and color.
+                </h2>
+                <div className="mt-8 grid gap-8 md:grid-cols-3 xl:grid-cols-5">
+                  {catalogGroups.map((group) => (
+                    <div key={group.title}>
+                      <h3 className="text-lg text-[var(--color-ink)]">{group.title}</h3>
+                      <ul className="mt-3 grid gap-2">
+                        {group.items.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              className="flex items-center gap-3 rounded-[14px] p-1.5 text-sm font-medium text-[var(--color-ink)] transition hover:bg-[var(--color-shell)] hover:text-[var(--color-accent)]"
+                            >
+                              {item.image ? (
+                                <Image
+                                  src={item.image}
+                                  alt=""
+                                  width={48}
+                                  height={48}
+                                  sizes="48px"
+                                  className="size-12 shrink-0 rounded-[10px] object-cover"
+                                />
+                              ) : null}
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
             {relatedPages.length ? (
               <div className="surface-card p-7 sm:p-9">

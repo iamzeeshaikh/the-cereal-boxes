@@ -60,7 +60,7 @@ export default async function CityLocationPage({
     .map((s) => getContentPageBySlug(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const answerLine = cerealPick([
-    { pre: `A favourite among ${city.name} brands is our `, post: `, printed to your dieline and ready for the shelf.` },
+    { pre: `A favorite among ${city.name} brands is our `, post: `, printed to your dieline and ready for the shelf.` },
     { pre: `${city.name} food brands often start with our `, post: `.` },
     { pre: `One of the most-ordered choices for ${city.name} makers is our `, post: `, built for retail impact.` },
   ], seedKey, 0);

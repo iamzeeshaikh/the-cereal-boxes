@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { ContentPageView } from "@/components/sections/content-page-view";
 import { buildExpandedFaqs, contentPages, getContentPageBySlug } from "@/data/catalog";
+import { buildNavMenus } from "@/data/menu";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -84,7 +85,20 @@ export default async function DynamicContentPage({
 
   return (
     <>
-      <ContentPageView page={page} relatedPages={relatedPages} />
+      <ContentPageView
+        page={page}
+        relatedPages={relatedPages}
+        catalogGroups={
+          page.slug === "cereal-boxes"
+            ? (() => {
+                const menus = buildNavMenus();
+                return ["/cereal-boxes", "/mini-cereal-boxes", "/limited-edition-cereal-boxes"].flatMap(
+                  (key) => menus[key]?.groups ?? [],
+                );
+              })()
+            : undefined
+        }
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
