@@ -165,5 +165,196 @@
       }
     ],
     "relatedSlugs": ["12-oz-cereal-box", "cereal-box-dimensions", "mini-cereal-boxes"]
+  },
+  {
+    "slug": "cereal-box-ingredient-list-allergen-statement",
+    "title": "Cereal Box Ingredient List and Allergen Statement Rules",
+    "metaTitle": "Cereal Box Ingredient List: Order, Wording and Allergens",
+    "metaDescription": "How to write the ingredient list on a cereal box: order by weight, sub-ingredients, vitamins, colors, the nine major allergens and the Contains statement.",
+    "excerpt": "The ingredient panel is the densest block of type on a cereal box and the one most likely to trigger a reprint. Here is how to order it, word it and declare allergens correctly.",
+    "image": "/images/cereal/plain-cereal-boxes.jpg",
+    "imageAlt": "Kraft corn flakes box with the Nutrition Facts and ingredient list printed on the side panel",
+    "category": "Compliance",
+    "publishedAt": "2026-12-05",
+    "readTime": "8 min read",
+    "intro": "The front of your cereal box gets all the design attention, but the ingredient list on the side panel is where most label mistakes hide. A missing sub-ingredient, a color named the wrong way or an allergen left out of the Contains line can mean relabeling a full run of cartons, or worse, a recall.\n\nThis post walks through how FDA rules shape a cereal ingredient list: the order, the wording for compound and fortified ingredients, colors and preservatives, the nine major food allergens and how to declare them, and how to proof the panel before the carton goes to print.",
+    "sections": [
+      {
+        "title": "How a Cereal Ingredient List Is Ordered",
+        "paragraphs": [
+          "Every ingredient is listed by its common or usual name in descending order of predominance by weight, measured as the ingredients go into the mix. For a granola that starts with 50 pounds of rolled oats, 18 pounds of honey and 12 pounds of almonds per batch, the list opens with whole grain rolled oats, then honey, then almonds. The rule sits in 21 CFR 101.4, which you can read in full at [Cornell Law School's copy of the regulation](https://www.law.cornell.edu/cfr/text/21/101.4).",
+          "Weight is counted at formulation, not after baking. Water that cooks off during toasting still ranks where it went in, which is why some extruded cereals list a grain first and sugar second even though the finished piece tastes mostly sweet.",
+          "There is one relief valve for the tail of the list. Ingredients present at 2 percent or less can be grouped at the end after a phrase such as Contains 2% or less of, and inside that group they do not need to be in weight order. Most cereals use it for salt, flavors, vitamins and minor colors. The threshold you state is a promise, so nothing in that group may exceed it.",
+          "The list also has a fixed home. It sits on the information panel, the side directly to the right of the front, together with the Nutrition Facts and your business name and address, and the post on [what goes on each cereal box panel](/blog/cereal-box-dimensions-guide) shows how those blocks share that space."
+        ]
+      },
+      {
+        "title": "Type Size, Contrast and Layout on the Side Panel",
+        "paragraphs": [
+          "Required text on the information panel can be no smaller than 1/16 inch, about 1.6 mm, and FDA guidance measures that on the lowercase letter o. In many typefaces that works out to roughly 6 point type, but x-heights vary, so measure a printed proof rather than trusting the point size in your layout file.",
+          "The ingredient statement, Contains line, Nutrition Facts and business address must appear together without intervening material. A flavor burst, a recipe or a QR code dropped between the ingredient list and the Nutrition Facts breaks that rule even if every word is correct.",
+          "Legibility matters as much as size. Six point type reversed out of a dark background loses its thin strokes once ink spreads on uncoated or kraft board, so dark text on a light panel is the safer choice. The page on [printing methods and color options](/customization-printing-options) covers how ink behaves on different stocks."
+        ],
+        "bullets": [
+          "Set the ingredient list in a plain sans serif or simple serif, not a script or condensed display face.",
+          "Keep at least 1/8 inch of clear space between the list and any fold, glue flap or score line.",
+          "Use dark ink on a light ground; if the brand palette is dark, add a light text box behind the panel.",
+          "Avoid printing the list in a single process color over a four-color image, where slight misregistration blurs small type."
+        ]
+      },
+      {
+        "title": "Writing Compound and Fortified Ingredients",
+        "paragraphs": [
+          "Cereal formulas are full of ingredients that are made of other ingredients. Enriched flour, chocolate chips, marshmallow bits, peanut butter coating and dried fruit pieces all count. The regulation gives you two ways to handle them: name the compound ingredient and put its own components in parentheses in descending order, or drop the compound name and fold each component into the main list in its proper position by weight.",
+          "The parenthetical route is the norm because it keeps the list readable. A typical example reads marshmallows (sugar, modified corn starch, corn syrup, dextrose, gelatin, calcium carbonate, artificial flavor, Yellow 5, Red 40, Blue 1). Your inclusion supplier should give you that sub-ingredient line on its specification sheet; ask for it in writing before artwork starts and copy it exactly.",
+          "Fortified cereals carry a second block that often begins with a heading such as Vitamins and Minerals. Each added nutrient is named by its specific form, so you write reduced iron, niacinamide, zinc oxide, pyridoxine hydrochloride and folic acid, not just iron, niacin or vitamin B6. These usually fall into the 2 percent or less group.",
+          "Fats and oils need care too. You can group them under a term like vegetable oil with the individual oils in parentheses, and you can use a phrase such as contains one or more of the following when your supplier switches between canola and sunflower oil. That and/or option is not available when fats are a predominant ingredient by weight, which can happen in a nut butter granola, so check your formula against the rule before relying on it."
+        ]
+      },
+      {
+        "title": "Colors, Preservatives and Flavors",
+        "paragraphs": [
+          "Certified colors are declared by their listed name, and the FD&C prefix and No. may be dropped. FD&C Red No. 40 can appear as Red 40, and a lake form must keep the word Lake, as in Blue 1 Lake. A generic phrase such as artificial colors is not enough for certified colors. Colors exempt from certification, such as annatto extract, turmeric or vegetable juice, are named by their common names.",
+          "Chemical preservatives need two parts: the name of the preservative and a statement of what it does, such as to preserve freshness or to retard spoilage. Many cereals list mixed tocopherols added to preserve freshness near the end of the list, which satisfies both parts in one phrase.",
+          "Some cereal labels also carry a line about an antioxidant added to the packaging material rather than the food. If you see that on a reference box, it relates to the liner film, not the recipe. Ask your liner supplier exactly what is in the film, and if you use [cereal mylar bags as inner liners](/cereal-mylar-bags), confirm the bag specification before you decide whether your label needs any statement about it.",
+          "Spices, natural flavor and artificial flavor can be declared with those collective terms. The catch is allergens: if a flavor or seasoning carries milk, soy or wheat, that source still has to be declared, even though the flavor itself is listed generically."
+        ]
+      },
+      {
+        "title": "The Nine Major Food Allergens in Cereal",
+        "paragraphs": [
+          "US law names nine major food allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Sesame became the ninth under the FASTER Act, with labeling required from January 1, 2023. Six of the nine turn up in cereal all the time, often through minor ingredients rather than the headline grain.",
+          "FDA guidance updated in January 2025 changed how some of them are read. Coconut is no longer on the FDA tree nut list, which matters to every tropical granola, and milk now covers milk from goats, sheep and other ruminants, while eggs cover those from ducks, quail and other birds. The table shows where each allergen usually hides in a cereal formula."
+        ],
+        "table": {
+          "head": [
+            "Allergen",
+            "Common cereal sources",
+            "How to name it"
+          ],
+          "rows": [
+            [
+              "Wheat",
+              "Flour, malt, wheat starch, some oat blends through cross-contact",
+              "Wheat"
+            ],
+            [
+              "Milk",
+              "Whey, nonfat milk, yogurt coating, chocolate chips, butter flavor",
+              "Milk"
+            ],
+            [
+              "Soy",
+              "Soy lecithin in coatings and chocolate, soy protein crisps",
+              "Soy"
+            ],
+            [
+              "Tree nuts",
+              "Almonds, pecans, walnuts, cashews in granola and clusters",
+              "The specific nut, such as almonds"
+            ],
+            [
+              "Peanuts",
+              "Peanut butter coatings, peanut flour, roasted pieces",
+              "Peanuts"
+            ],
+            [
+              "Sesame",
+              "Sesame seeds and tahini in seeded granolas and bars",
+              "Sesame"
+            ],
+            [
+              "Eggs",
+              "Egg whites in some clusters, baked inclusions",
+              "Eggs"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Contains Statements, Parentheticals and May Contain",
+        "paragraphs": [
+          "The food source of each major allergen must appear on the label at least once, and you have two ways to do it. You can add it in parentheses inside the list, as in lecithin (soy) or whey (milk), or you can place a Contains statement immediately after or next to the ingredient list, such as Contains wheat, milk, almonds and soy. If an ingredient name already makes the source obvious, such as wheat flour or almonds, that covers it.",
+          "Pick one approach and apply it to every allergen. Mixing them is where mistakes creep in: a designer adds a neat Contains line, and someone forgets that the sesame in a seeded inclusion was only declared by a parenthetical that got trimmed in the next revision. If you use a Contains line, it must list every major allergen in the product, in type no smaller than the ingredient list. Tree nuts must be named by type, so Contains tree nuts on its own is not acceptable.",
+          "Advisory lines such as may contain peanuts or made in a facility that also processes tree nuts are voluntary. FDA says they must be truthful and not misleading, and they cannot stand in for good manufacturing practices. Use one only when your co-packer confirms a real cross-contact risk on that line, and keep it visually separate from the Contains statement so shoppers do not confuse the two. FDA explains both methods on its [food allergies information page](https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies).",
+          "A gluten-free claim is a separate decision. Under FDA's rule a food labeled gluten-free must contain less than 20 parts per million of gluten, and oats are the usual risk because they so often pick up wheat in the field or mill. Wheat in the Contains line and gluten-free on the front can never both be on the same box."
+        ]
+      },
+      {
+        "title": "Fitting the Panel on Mini Boxes and Variety Packs",
+        "paragraphs": [
+          "Small cartons make all of this harder. A single-serve box with a side panel about 1.25 inches wide gives you very little room, and the 1/16 inch minimum does not shrink with the box. A granola with a dozen ingredients, a vitamin block and a Contains line can easily need 2.5 inches of panel height at legal size.",
+          "Work out the space before the art direction is fixed. Options include running the ingredient list across the back panel when the side is too narrow, widening the box slightly, or simplifying the formula for the mini version. If you are planning [single-serve mini cereal boxes](/mini-cereal-boxes) for hotels or sampling, set the full ingredient text in the dieline at legal size first and design around it, not the other way around.",
+          "Variety packs need labeling at two levels. Each inner box carries its own complete ingredient list and allergen statement, because it will be opened and eaten away from the outer pack. The outer tray or sleeve should not contradict any of them; if one flavor contains peanuts, a pack-level free-from message is off the table."
+        ]
+      },
+      {
+        "title": "How to Proof the Ingredient Panel Before You Order",
+        "paragraphs": [
+          "Most ingredient errors come from copying text between documents, not from misunderstanding the rules. Run this check on the final artwork file, not on the recipe spreadsheet, and have a second person do it independently.",
+          "Once the panel passes, send the dieline and final artwork with your [request for a custom quote](/request-a-quote) so the carton size, board and print can be matched to the label you have already locked."
+        ],
+        "steps": [
+          "Print the current formula with batch weights and confirm the list order matches it from top to bottom.",
+          "Collect the specification sheet for every compound ingredient and check each parenthetical word for word.",
+          "Mark every major allergen in the formula, including those inside flavors, coatings and inclusions, and confirm each one is declared.",
+          "Check that every certified color uses its listed name and every preservative has a function statement.",
+          "Measure the lowercase o on a printed proof at 100 percent scale and confirm it is at least 1/16 inch.",
+          "Confirm nothing sits between the ingredient list, Contains line, Nutrition Facts and business address.",
+          "Lock the panel and record the formula version on the artwork file, so a later recipe change triggers a label review."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Does the ingredient list have to be on the side of a cereal box?",
+        "answer": "It must be on the principal display panel or the information panel, and on a cereal carton that information panel is the side immediately to the right of the front. If that side is unusable, the next panel to the right can serve instead. Most brands keep it on the right side panel with the Nutrition Facts."
+      },
+      {
+        "question": "Is water listed as an ingredient in cereal?",
+        "answer": "Yes, if water is added during processing it is listed by weight as added, even though most of it bakes or dries off. That is why water sometimes appears early in an extruded cereal list. Water present only naturally in another ingredient is not declared separately."
+      },
+      {
+        "question": "Do I need to list vitamins if the cereal is fortified?",
+        "answer": "Yes. Every added vitamin and mineral is an ingredient and must be named by its specific form, such as reduced iron or thiamin mononitrate. Many brands group them under a Vitamins and Minerals heading near the end of the list."
+      },
+      {
+        "question": "Can I use the phrase natural flavors on a cereal box?",
+        "answer": "Yes, natural flavor and artificial flavor are accepted collective terms, so you do not have to list each flavor component. If any flavor contains a major allergen such as milk or soy, that allergen still has to be declared."
+      },
+      {
+        "question": "Is oats an allergen that must be declared?",
+        "answer": "No, oats are not one of the nine major food allergens. The concern with oats is wheat cross-contact, which matters if you plan a gluten-free claim or need an honest advisory statement."
+      },
+      {
+        "question": "Is coconut still a tree nut on US labels?",
+        "answer": "FDA removed coconut from its tree nut list in guidance finalized in January 2025, so it no longer has to be declared as a tree nut allergen. It still appears in the ingredient list by name, and many brands keep a clear mention for shoppers who avoid it."
+      },
+      {
+        "question": "Can the Contains statement be in smaller type than the ingredients?",
+        "answer": "No. A Contains statement must be printed in type no smaller than the ingredient list it sits next to. Most designers set both in the same size and weight so they read as one block."
+      },
+      {
+        "question": "What happens if I change the recipe after the boxes are printed?",
+        "answer": "If the order of ingredients changes, an ingredient is added or removed, or a new allergen enters the formula, the printed list is no longer accurate. Small changes may be covered by a compliant overlabel, but a new allergen usually means new cartons. Lock the formula before you order a large run."
+      },
+      {
+        "question": "Should a may contain statement go inside the ingredient list?",
+        "answer": "Keep it outside the list and separate from the Contains line. Advisory statements are voluntary, and placing one inside the list or merging it with the Contains statement can confuse shoppers about what is actually in the product."
+      },
+      {
+        "question": "Does a blank cereal box need an ingredient list?",
+        "answer": "If you fill it with food and sell it as packaged food, the label requirements apply whether the carton is printed or plain. Many small brands use a printed label on a blank carton to carry the ingredient list, Nutrition Facts and allergen statement."
+      },
+      {
+        "question": "Who is responsible for the accuracy of the ingredient list?",
+        "answer": "The brand selling the food is responsible for its labeling. A packaging supplier can place your text on the dieline and print it as supplied, but the wording and the allergen declaration should be checked by you, and by a food labeling specialist if you are unsure."
+      }
+    ],
+    "relatedSlugs": [
+      "cereal-mylar-bags",
+      "mini-cereal-boxes",
+      "customization-printing-options"
+    ]
   }
 ]
